@@ -616,7 +616,7 @@ ${l.intro.map(p => `<p>${p}</p>`).join('')}
   });
   $('show').addEventListener('click', () => { write.text = l.answer; });
 }
-const PREVIEW = `<p>Everything comes together here: flute, violin, cello and piano, each playing at its own level. <code>!p</code> is soft, <code>!f</code> is loud, and <code>cresc { }</code> grows from one to the other.</p>
+const PREVIEW = `<p>Everything comes together here: flute, violin, cello and piano, each playing at its own level. <code>p</code> is soft, <code>f</code> is loud, and <code>cresc { }</code> grows from one to the other.</p>
 <p class="soon"><b>A preview.</b> Dynamics arrive in version 0.9, so you can listen here but not edit yet. The way they are written may still change. Every instrument sounds like a plucked string for now.</p>
 <div class="demo stack"><div class="edit"><span>Example</span><pre tabindex="0">tempo 88
 part fl flute
@@ -625,10 +625,10 @@ part vc cello
 part pno piano
 
 block 1..4 {
-  fl:     !p E5/2 G | A/2. F/4 | cresc { D/2 B4 } | !f C5/1
-  vn:     !mf C5/4 B4 C5 E | F E C/2 | B4/4 A B D5 | E/1
-  vc:     !f C3/2 G | F A | G B | C/1
-  pno.rh: !p C4/8 E G E C E G E | C F A F C F A F | B3 D4 G D B3 D4 G D | E/1
+  fl:     p E5/2 G | A/2. F/4 | cresc { D/2 B4 } | f C5/1
+  vn:     mf C5/4 B4 C5 E | F E C/2 | B4/4 A B D5 | E/1
+  vc:     f C3/2 G | F A | G B | C/1
+  pno.rh: p C4/8 E G E C E G E | C F A F C F A F | B3 D4 G D B3 D4 G D | E/1
   pno.lh: C3/1 | F | G | C
 }</pre><div class="row"><button class="btn" type="button" id="hear">Play</button><span>88 beats a minute</span></div></div>
 <div class="out full"><div class="w">${ENSEMBLE.wide}</div><div class="t">${ENSEMBLE.tall}</div></div></div>`;
