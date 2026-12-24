@@ -1,0 +1,30 @@
+# Publishes site/ to Firebase Hosting (site zhiyin-lang-org, served at zhiyin-lang.org)
+# on every push to main that changes it. Set up by ops/website.md.
+name: deploy-site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "firebase.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - run: npx --yes firebase-tools@13.29.1 deploy --only hosting --project zhiyin-lang --non-interactive
