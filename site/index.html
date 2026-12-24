@@ -112,6 +112,13 @@ header nav a:hover,header nav a[aria-current]{color:var(--red)}
 .edit label{font-size:16px;font-weight:600}
 .edit textarea{flex:1;width:100%;min-height:132px;padding:0;border:0;border-bottom:2px solid #6B6258;background:none;color:#F6B5A4;font-size:20px;line-height:1.6;resize:none;outline:none}
 .edit textarea:focus{border-color:#F6B5A4}
+.words{position:relative;flex:1;display:flex}
+.marks{position:absolute;top:0;left:0;overflow:hidden;pointer-events:none;color:transparent;font-family:"JetBrains Mono",monospace;font-size:20px;line-height:1.6;white-space:pre-wrap;overflow-wrap:break-word}
+.marks mark{border-radius:4px;background:#F6B5A4;color:var(--ink);box-shadow:0 0 0 2px #F6B5A4}
+.switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#F7F3EA;font:600 16px/1 Figtree,Arial,sans-serif;cursor:pointer}
+.switch i{position:relative;width:36px;height:20px;border-radius:99px;background:#6B6258;transition:background .12s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#F7F3EA;transition:transform .12s}
+.switch[aria-checked=true] i{background:var(--red)}.switch[aria-checked=true] i::after{transform:translateX(16px)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .row .btn{min-width:124px}
 .row span{font-size:15px;color:#CFC6B8}
@@ -121,8 +128,10 @@ header nav a:hover,header nav a[aria-current]{color:var(--red)}
 p.msg{min-height:26px;font-size:17px;font-weight:600}
 p.msg.bad{color:var(--deep)}
 .score{width:100%}.score g{transition:fill .08s}.score g.on{fill:var(--red);stroke:var(--red)}
+.halo{display:none}.score g.on .halo{display:inline;fill-opacity:.18}
+.no-spotlight .marks{display:none}.no-spotlight .score g.on{fill:inherit;stroke:inherit}.no-spotlight .score g.on .halo{display:none}
 .fine{margin-top:14px;font-size:15px;color:#5A5148}
-@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}.edit textarea{min-height:104px;font-size:18px}}
+@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}.edit textarea{min-height:104px;font-size:18px}.marks{font-size:18px}}
 </style>
 <section id="try"><div class="in">
 <h2>Compose a whole piece, and see it as you write</h2>
@@ -228,7 +237,7 @@ article>p{margin-top:16px;max-width:38em}
 article .crumb{margin:0 0 10px;font-size:16px;color:#5A5148}
 article code,.lessons code{font-size:.92em;padding:2px 6px;border-radius:6px;background:var(--cream);white-space:nowrap}
 article .demo{margin-top:26px}
-article .edit textarea{min-height:104px;font-size:18px}
+article .edit textarea{min-height:104px;font-size:18px}article .marks{font-size:18px}
 article .try{margin-top:22px;font-size:19px}
 .task{margin-top:44px;padding:clamp(20px,3vw,36px);border-radius:18px;background:var(--cream)}
 .task h2{font-size:34px}
@@ -273,7 +282,12 @@ function read(text) {
   const bars = [[]];
   let time = 4, tempo = 120;
   const fail = error => ({bars: bars.filter(b => b.length), error, time, tempo});
-  const lines = text.split('\n').map(l => l.replace(/\/\/.*/, '').trim()).filter(Boolean);
+  let from = 0; // where each line's words begin in the text, so that a note knows its place
+  const placed = text.split('\n').map(raw => {
+    const l = raw.replace(/\/\/.*/, ''), at = from + l.length - l.trimStart().length;
+    from += raw.length + 1;
+    return {at, l: l.trim()};
+  }).filter(p => p.l), lines = placed.map(p => p.l);
   while (/^(time|tempo)\b/.test(lines[0])) {
     const l = lines.shift(), t = l.match(/^time\s+([234])\/4$/), b = l.match(/^tempo\s+(\d+)$/);
     if (t) time = +t[1];
@@ -285,13 +299,15 @@ function read(text) {
   if (!head) return fail('Start with a name and a colon, like melody:');
   if (lines.length > 1) return fail('This demo reads one line of notes. Keep them all on the melody line.');
   let oct = null, len = null, dot = false, held = {};
-  for (const t of line.slice(head[0].length).replace(/\|/g, ' | ').split(/\s+/).filter(Boolean)) {
+  const first = placed.at(-1).at + head[0].length;
+  for (const {0: t, index} of line.slice(head[0].length).matchAll(/\||[^\s|]+/g)) {
+    const src = [first + index, first + index + t.length];
     if (t === '|') { if (bars.at(-1).length) bars.push([]); held = {}; continue; }
     const q = t.match(/^r(?:\/(16|8|4|2|1)(\.)?)?$/);
     if (q) {
       if (q[1]) { len = +q[1]; dot = !!q[2]; }
       if (len === null) return fail('The first rest needs a length, like r/4.');
-      bars.at(-1).push({rest: true, len, dot, beats: 4 / len * (dot ? 1.5 : 1)});
+      bars.at(-1).push({src, rest: true, len, dot, beats: 4 / len * (dot ? 1.5 : 1)});
       continue;
     }
     const m = t.match(/^([A-G])(##|#|bb|b|=)?(\d)?(?:\/(16|8|4|2|1)(\.)?)?$/);
@@ -306,7 +322,7 @@ function read(text) {
     if (oct < 3 || oct > 6) return fail(`This demo draws octaves 3 to 6, so ${t} is out of range.`);
     const key = m[1] + oct;
     if (m[2]) held[key] = ACC[m[2]];
-    bars.at(-1).push({name: m[1] + ({1: '#', 2: '##', [-1]: 'b', [-2]: 'bb'}[held[key]] || '') + oct, step: STEP[m[1]] + 7 * oct, midi: 12 * (oct + 1) + SEMI[m[1]] + (held[key] || 0), acc: m[2], len, dot, beats: 4 / len * (dot ? 1.5 : 1)});
+    bars.at(-1).push({src, name: m[1] + ({1: '#', 2: '##', [-1]: 'b', [-2]: 'bb'}[held[key]] || '') + oct, step: STEP[m[1]] + 7 * oct, midi: 12 * (oct + 1) + SEMI[m[1]] + (held[key] || 0), acc: m[2], len, dot, beats: 4 / len * (dot ? 1.5 : 1)});
   }
   const full = bars.filter(b => b.length);
   if (!full.length) return fail('Add a note after the colon, like C4/4.');
@@ -325,7 +341,7 @@ const REST = {1: 'E4E3', 2: 'E4E4', 4: 'E4E5', 8: 'E4E6', 16: 'E4E7'};
 function note(n, x, top) {
   if (n.rest) return sym(REST[n.len], x, top + (n.len === 1 ? 10 : 20)) + (n.dot ? `<circle cx="${x + 17}" cy="${top + 15}" r="2.1" stroke="none"/>` : '');
   const y = top + 20 - (n.step - 34) * 5, up = n.step < 34, hw = n.len === 1 ? 17 : 12.4;
-  let s = '';
+  let s = `<circle class="halo" cx="${x + hw / 2}" cy="${y}" r="11" stroke="none"/>`;
   for (let l = top + 50; l <= y + 1; l += 10) s += rule(x - 4, l, x + hw + 4, l, 1.4);
   for (let l = top - 10; l >= y - 1; l -= 10) s += rule(x - 4, l, x + hw + 4, l, 1.4);
   if (n.acc) s += sym(ACCG[n.acc], x - (n.acc === 'bb' ? 17 : 13), y);
@@ -424,6 +440,7 @@ async function perform(events, tempo, button, label, volume = .75, mark = () => 
   for (const e of events) {
     const when = t0 + e.at * beat, len = e.beats * beat;
     end = Math.max(end, e.at * beat + len);
+    if (e.i !== undefined) timers.push(setTimeout(mark, (e.at * beat + .08) * 1000, e.midi === undefined ? null : e.i));
     if (e.midi === undefined) continue;
     const s = ctx.createBufferSource(), g = ctx.createGain();
     if (useGrand) {
@@ -436,19 +453,24 @@ async function perform(events, tempo, button, label, volume = .75, mark = () => 
       g.gain.setValueAtTime(e.gain ?? .9, when); g.gain.setTargetAtTime(0, when + len, .12);
       s.start(when); s.stop(when + len + .9);
     }
-    if (e.i !== undefined) timers.push(setTimeout(mark, (e.at * beat + .08) * 1000, e.i));
   }
   timers.push(setTimeout(mine, (end + .7) * 1000));
 }
 
 // ---- A score with a Play button, and optionally an editor beside it
 let boxes = 0;
+// Spotlight marks each note in the text and the score as it plays. One choice for every editor, kept in this browser.
+let spotlight = true; try { spotlight = localStorage.getItem('zhiyin-spotlight') !== 'off'; } catch {}
+function showSpotlight() {
+  document.documentElement.classList.toggle('no-spotlight', !spotlight);
+  for (const s of document.querySelectorAll('.switch')) s.setAttribute('aria-checked', spotlight);
+}
 function editor(root, {label = 'Your music, in zhiyin', save, onchange = () => {}, start = ''} = {}) {
   const id = root.id || 'box' + ++boxes;
   root.classList.add('demo');
   root.innerHTML = `<div class="edit"><label for="${id}-text">${label}</label>
-<textarea id="${id}-text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="${id}-msg"></textarea>
-<div class="row"><button class="btn" type="button">Play</button><span></span><button class="undo" type="button" hidden>Start over</button></div></div>
+<div class="words"><textarea id="${id}-text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="${id}-msg"></textarea><div class="marks" aria-hidden="true"></div></div>
+<div class="row"><button class="btn" type="button">Play</button><span></span><button class="switch" type="button" role="switch" title="Mark each note as it plays">Spotlight<i aria-hidden="true"></i></button><button class="undo" type="button" hidden>Start over</button></div></div>
 <div class="out"><svg class="score" role="img" aria-label="Sheet music for the text beside it"></svg><p class="msg" id="${id}-msg" aria-live="polite"></p></div>`;
   const q = s => root.querySelector(s), src = q('textarea'), score = q('.score'), msg = q('.msg'), play = q('.btn'), undo = q('.undo');
   const fit = () => { src.style.minHeight = ''; if (src.scrollHeight > src.clientHeight) src.style.minHeight = src.scrollHeight + 8 + 'px'; };
@@ -466,7 +488,19 @@ function editor(root, {label = 'Your music, in zhiyin', save, onchange = () => {
   }
   src.addEventListener('input', update);
   undo.addEventListener('click', () => { me.text = start; src.focus(); });
-  const go = () => playPiece(me.current, play, 'Play', score);
+  const marks = q('.marks');
+  const place = () => { marks.style.width = src.clientWidth + 'px'; marks.style.height = src.clientHeight + 'px'; marks.scrollTop = src.scrollTop; };
+  src.addEventListener('scroll', place);
+  const go = () => playPiece(me.current, play, 'Play', score, n => {
+    marks.replaceChildren();
+    if (!n) return;
+    const word = document.createElement('mark'), [a, b] = n.src;
+    word.textContent = src.value.slice(a, b);
+    marks.append(src.value.slice(0, a), word, src.value.slice(b));
+    place();
+  });
+  q('.switch').addEventListener('click', () => { spotlight = !spotlight; try { localStorage.setItem('zhiyin-spotlight', spotlight ? 'on' : 'off'); } catch {} showSpotlight(); });
+  showSpotlight();
   play.addEventListener('click', go);
   src.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
   watch(score, () => { draw(score, me.current); fit(); });
@@ -474,12 +508,13 @@ function editor(root, {label = 'Your music, in zhiyin', save, onchange = () => {
   me.text = kept || start;
   return me;
 }
-function playPiece(piece, button, label, score) {
+function playPiece(piece, button, label, score, markText = () => {}) {
   let at = 0;
-  const events = piece.bars.flat().map((n, i) => { const e = {at, beats: n.beats, midi: n.midi, i}; at += n.beats; return e; });
+  const notes = piece.bars.flat(), events = notes.map((n, i) => { const e = {at, beats: n.beats, midi: n.midi, i}; at += n.beats; return e; });
   perform(events, piece.tempo, button, label, .75, i => {
     score.querySelectorAll('.on').forEach(g => g.classList.remove('on'));
     if (i !== null) score.querySelector(`[data-n="${i}"]`)?.classList.add('on');
+    markText(notes[i]);
   }, true);
 }
 const widths = new WeakMap(), redraw = new WeakMap();
