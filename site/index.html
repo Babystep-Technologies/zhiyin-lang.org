@@ -265,40 +265,53 @@ article .soon{padding:16px 20px;border-radius:12px;background:var(--cream)}
 {
 // Only tunes that are old enough to be free to use, or written for this page.
 const EXAMPLES = [
-  ['Silent Night', 'time 3/4\ntempo 100\nmelody: G4/4. A/8 G/4 | E/2. | G/4. A/8 G/4 | E/2. | D5/2 D/4 | B4/2. | C5/2 C/4 | G4/2.', 'Franz Xaver Gruber’s carol from 1818.'],
-  ['Jingle Bells', 'tempo 180\nmelody: E4/4 E E/2 | E/4 E E/2 | E/4 G C/4. D/8 | E/1', 'The chorus of James Pierpont’s song from 1857.'],
-  ['Ode to Joy', 'melody: E4/4 E F G | G F E D | C C D E | E/4. D/8 D/2', 'From Beethoven’s Ninth Symphony, 1824.'],
-  ['Lo-fi loop', 'tempo 80\nmelody: E4/8 G B D5/4 B4/8 A G | F/8 A C5 E/4 C/8 B4 A', 'Two bars written for this page. Change them and make your own.'],
-  ['Too many beats', 'melody: C4/4 D E F G | C5/2 G4', 'What zhiyin says when a bar doesn’t add up.'],
+  ['Cello Suite', 'tempo 66\nkey G major\npart vc cello\nvc: G2/16 D3 B A B D B D G2 D3 B A B D B D | G2 E3 C4 B3 C4 E3 C4 E3 G2 E3 C4 B3 C4 E3 C4 E3 | G2 F3 C4 B3 C4 F3 C4 F3 G2 F3 C4 B3 C4 F3 C4 F3 | G2 G3 B A B G B G G2 G3 B A B G B F', 'Cello: the Prelude of Bach’s Suite No. 1, written around 1720.'],
+  ['Sonata facile', 'tempo 132\nmelody: C5/2 E/4 G | B4/4. C5/16 D C/4 r | A/2 G/4 C6 | G5 F/8 E/16 F E/4 r', 'Piano: Mozart’s Sonata No. 16, the “Sonata facile”, 1788.'],
+  ['Für Elise', 'time 3/8\ntempo 72\nmelody: r/4 E5/16 D# | E D# E B4 D=5 C | A4/8 r/16 C E A | B/8 r/16 E G# B | C5/8 r/16 E4 E5 D# | E D# E B4 D=5 C | A4/8 r/16 C E A | B/8 r/16 E C5 B4 | A/4 r/8', 'Piano: Beethoven’s “Für Elise”, 1810.'],
+  ['Nocturne', 'time 12/8\ntempo 66\nkey Eb major\nmelody: r/1 r/4. B4/8 | G5/4.~ G/8 F G F/4. E/4 B4/8 | G5/4 C/8 C6/4 G5/8 B/4. A/4 G/8 | F/4. G/4 D/8 E/4. C | B4/8 D6 C B5/16 A G A C D E/4. r', 'Piano: the melody of Chopin’s Nocturne Op. 9 No. 2, 1832.'],
+  ['Amazing Grace', 'time 3/4\ntempo 90\nkey G major\npart vn violin\nvn: r/2 D4/4 | G/2 B/8 G | B/2 A/4 | G/2 E/4 | D/2 D/4 | G/2 B/8 G | B/2 A/4 | D5/2.', 'Violin: the hymn tune “New Britain”, in print since 1829.'],
 ];
-const G = {"E082":"M124 -185c-18 0 -55 -14 -65 -65h-36l-3 30c0 25 6 45 18 63c11 19 22 30 39 43l121 82l37 29c15 11 27 29 38 54c12 24 18 47 18 70c0 40 -19 88 -94 88c-25 0 -32 0 -50 -8c-14 -5 -23 -12 -26 -22c3 -9 7 -15 10 -18l24 -17c12 -7 17 -11 27 -21c5 -7 7 -16 7 -27 c0 -12 0 -57 -79 -74c-30 0 -76 26 -76 94c0 66 81 135 197 135c72 0 181 -32 181 -150c0 -53 -32 -95 -113 -133l-91 -41c-26 -11 -45 -23 -57 -37l49 7c84 0 115 -41 148 -41c20 0 33 20 39 61h35c0 -152 -68 -168 -114 -168c-17 0 -65 0 -79 7h10l-28 17 c-49 37 -69 40 -87 42z","E083":"M208 250c97 0 177 -52 177 -116c0 -69 -40 -111 -118 -125c56 -5 125 -44 125 -116c0 -31 -10 -57 -31 -78c-19 -21 -45 -38 -78 -49l-50 -11c-15 -3 -36 -7 -55 -7c-50 0 -86 16 -113 38c-16 10 -23 18 -34 34c-7 13 -11 25 -11 38c0 43 27 83 68 83l3 -2 c61 0 75 -42 75 -70c0 -19 -24 -42 -26 -57c7 -17 20 -25 37 -25c44 0 94 29 94 78c0 75 -34 125 -138 125v36c84 0 131 22 131 98c0 54 -37 88 -87 88c-26 0 -43 -7 -51 -22c15 -22 44 -16 44 -70c0 -37 -37 -62 -71 -62c-22 0 -69 15 -69 76c0 79 101 116 178 116z","E4E3":"M0 -115v105c0 9 1 10 10 10h280c9 0 10 -1 10 -10v-105c0 -9 -1 -10 -10 -10h-280c-9 0 -10 1 -10 10z","E4E4":"M0 10v105c0 9 1 10 10 10h280c9 0 10 -1 10 -10v-105c0 -9 -1 -10 -10 -10h-280c-9 0 -10 1 -10 10z","E4E5":"M107 292c-13 24 -30 49 -52 71c-1 1 0 2 0 3l-2 2c3 3 4 4 6 4c12 0 26 -7 40 -20s44 -40 89 -81c26 -24 28 -29 46 -47c4 -4 8 -9 10 -14c6 -8 8 -16 8 -27c0 -19 -12 -40 -36 -61c-28 -23 -49 -38 -61 -73c-4 -11 -7 -27 -10 -50c13 -43 34 -83 59 -121 c31 -47 59 -79 101 -129c-8 0 -26 7 -54 20l-62 29l-21 6l-23 1c-25 0 -45 -10 -60 -30l-4 -14l-1 -12c0 -33 20 -56 39 -78c8 -9 17 -18 26 -26c17 -15 27 -24 28 -30l-3 -3c-11 5 -19 10 -25 15c-9 3 -37 21 -45 26c-24 14 -45 32 -63 51c-19 21 -37 44 -37 71 c0 63 27 95 80 95c41 0 86 -18 136 -52c-19 26 -37 48 -55 66c-23 23 -48 44 -73 65c-28 23 -47 40 -58 53s-17 26 -18 39c75 64 113 125 113 183c0 27 -7 48 -18 68z","E4E6":"M0 123c7 34 33 56 69 60c29 -3 43 -9 53 -29c4 -8 7 -15 10 -22c0 -21 -1 -25 -11 -35c-5 -8 -18 -14 -40 -20l12 -3l15 -1c44 0 97 26 122 56c10 11 18 26 24 42c7 1 15 2 22 3l-140 -424h-36l111 330c-10 -6 -27 -12 -53 -16l-52 -8h-10l-20 1c-1 0 -8 3 -21 6 c-37 9 -55 28 -55 60z","E4E7":"M133 -111c0 -33 -21 -50 -52 -55c10 -3 18 -4 25 -4c40 0 69 24 90 47l66 197c-36 -18 -64 -25 -112 -25c-23 0 -38 3 -45 8c-37 7 -55 27 -55 59c8 35 30 54 68 58c45 -6 49 -13 64 -48c0 -3 1 -5 1 -7c0 -27 -25 -46 -52 -49c6 -4 15 -6 26 -6c32 2 62 14 88 29 c32 19 44 36 59 71l7 1l10 2h4c-72 -220 -143 -439 -215 -659h-37l108 324c-20 -13 -51 -20 -82 -20c-21 0 -35 4 -43 10c-37 6 -55 26 -55 58c8 35 31 56 68 60c43 -8 48 -13 64 -51z","E050":"M441 -245c-23 -4 -48 -6 -76 -6c-59 0 -102 7 -130 20c-88 42 -150 93 -187 154c-26 44 -43 103 -48 176c0 6 -1 13 -1 19c0 54 15 111 45 170c29 57 65 106 110 148s96 85 153 127c-3 16 -8 46 -13 92c-4 43 -5 73 -5 89c0 117 16 172 69 257c34 54 64 82 89 82 c21 0 43 -30 69 -92s39 -115 41 -159v-15c0 -109 -21 -162 -67 -241c-13 -20 -63 -90 -98 -118c-13 -9 -25 -19 -37 -29l31 -181c8 1 18 2 28 2c58 0 102 -12 133 -35c59 -43 92 -104 98 -184c1 -7 1 -15 1 -22c0 -123 -87 -209 -181 -248c8 -57 17 -110 25 -162 c5 -31 6 -58 6 -80c0 -30 -5 -53 -14 -70c-35 -64 -88 -99 -158 -103c-5 0 -11 -1 -16 -1c-37 0 -72 10 -108 27c-50 24 -77 59 -80 105v11c0 29 7 55 20 76c18 28 45 42 79 44h6c49 0 93 -42 97 -87v-9c0 -51 -34 -86 -105 -106c17 -24 51 -36 102 -36c62 0 116 43 140 85 c9 16 13 41 13 74c0 20 -1 42 -5 67c-8 53 -18 106 -26 159zM461 939c-95 0 -135 -175 -135 -286c0 -24 2 -48 5 -71c50 39 92 82 127 128c40 53 60 100 60 140v8c-4 53 -22 81 -55 81h-2zM406 119l54 -326c73 25 110 78 110 161c0 7 0 15 -1 23c-7 95 -57 142 -151 142h-12 zM382 117c-72 -2 -128 -47 -128 -120v-7c2 -46 43 -99 75 -115c-3 -2 -7 -5 -10 -10c-70 33 -116 88 -123 172v11c0 68 44 126 88 159c23 17 49 29 78 36l-29 170c-21 -13 -52 -37 -92 -73c-50 -44 -86 -84 -109 -119c-45 -69 -67 -130 -67 -182v-13c5 -68 35 -127 93 -176 s125 -73 203 -73c25 0 50 3 75 9c-19 111 -36 221 -54 331z","E084":"M20 -78c84 97 114 180 134 329h170c-13 -32 -82 -132 -99 -151l-84 -97c-33 -36 -59 -63 -80 -81h162v102l127 123v-225h57v-39h-57v-34c0 -43 19 -65 57 -65v-34h-244v36c48 0 60 26 60 70v27h-203v39z","E0A2":"M198 133c102 0 207 -45 207 -133c0 -92 -118 -133 -227 -133c-101 0 -178 46 -178 133c0 88 93 133 198 133zM293 -21c0 14 -3 29 -8 44c-7 20 -18 38 -33 54c-20 21 -43 31 -68 31l-20 -2c-15 -5 -27 -14 -36 -28c-4 -9 -6 -17 -8 -24s-3 -16 -3 -27c0 -15 3 -34 9 -57 s18 -41 34 -55c15 -15 36 -23 62 -23c4 0 10 1 18 2c19 5 32 15 40 30s13 34 13 55z","E0A3":"M278 64c0 22 -17 39 -43 39c-12 0 -26 -3 -41 -10c-85 -43 -165 -94 -165 -156c5 -25 15 -32 49 -32c67 11 200 95 200 159zM0 -36c0 68 73 174 200 174c66 0 114 -39 114 -97c0 -84 -106 -173 -218 -173c-64 0 -96 32 -96 96z","E0A4":"M0 -39c0 68 73 172 200 172c66 0 114 -37 114 -95c0 -84 -106 -171 -218 -171c-64 0 -96 30 -96 94z","E240":"M179 -646c15 29 29 55 46 102c18 49 30 108 30 138c0 105 -80 173 -168 200c-18 5 -47 9 -87 16v190h22c8 0 33 -61 71 -95c4 -3 -2 3 61 -56c62 -58 122 -137 122 -241c0 -38 -13 -106 -35 -163c-20 -51 -43 -99 -66 -132c-6 -5 -10 -7 -13 -7s-5 2 -5 5l4 10 c1 3 14 25 18 33z","E242":"M206 -748c32 48 49 100 49 149c0 89 -55 168 -168 203c-18 5 -47 9 -87 16v190v190h22c8 0 33 -61 71 -95c4 -3 -2 3 61 -56c62 -58 122 -137 122 -241c0 -32 -7 -65 -17 -96c11 -29 17 -60 17 -94c0 -71 -32 -148 -67 -190c-6 -5 -10 -7 -13 -7s-5 2 -5 5l4 10 c1 3 6 8 11 16zM248 -463c4 18 7 38 7 57c0 105 -80 173 -168 200c-11 3 -27 6 -47 9c9 -17 23 -61 53 -88c4 -3 -2 3 61 -56c36 -33 71 -74 94 -122z","E241":"M179 646c-4 8 -17 30 -18 33l-4 10c0 3 2 5 5 5s7 -2 13 -7c23 -33 46 -81 66 -132c22 -57 35 -125 35 -163c0 -104 -60 -183 -122 -241c-63 -59 -57 -53 -61 -56c-38 -34 -63 -95 -71 -95h-22v190c40 7 69 11 87 16c88 27 168 95 168 200c0 30 -12 89 -30 138 c-17 47 -31 73 -46 102z","E243":"M216 730c-5 8 -10 13 -11 16l-4 10c0 3 2 5 5 5s7 -2 13 -7c35 -42 57 -101 57 -172c0 -34 -6 -65 -17 -94c10 -31 17 -64 17 -96c0 -104 -60 -183 -122 -241c-63 -59 -57 -53 -61 -56c-38 -34 -63 -95 -71 -95h-22v190v190c40 7 69 11 87 16c116 36 175 111 175 197 c0 44 -15 91 -46 137zM248 463c-23 -48 -58 -89 -94 -122c-63 -59 -57 -53 -61 -56c-30 -27 -44 -71 -53 -88c20 3 36 6 47 9c88 27 168 95 168 200c0 19 -3 39 -7 57z","E262":"M136 186v169h17v-164l44 14v-91l-44 -14v-165l44 12v-91l-44 -13v-155h-17v150l-76 -22v-155h-17v149l-43 -13v90l43 14v167l-43 -14v92l43 13v169h17v-163zM60 73v-167l76 22v168z","E260":"M20 110c32 16 54 27 93 27c26 0 35 -3 54 -13c13 -7 24 -20 27 -38l4 -25c0 -28 -16 -57 -45 -89c-23 -25 -39 -44 -65 -68l-88 -79v644h20v-359zM90 106c-32 0 -48 -10 -70 -29v-194c31 31 54 59 71 84c21 32 32 59 32 84c0 9 1 16 1 20c0 14 -3 21 -11 30l-8 3z","E261":"M0 -188v539h18v-191l139 22v-533h-17v186zM18 -100l122 17v176l-122 -19v-174z","E263":"M0 120h74v-54l15 -17h79l15 16v55h74v-72h-59l-25 -28v-38l25 -32h59v-70h-75v55l-14 15h-80l-14 -15v-55h-74v72h60l26 30v38l-28 29h-58v71z","E264":"M280 106c-32 0 -48 -10 -70 -29v-194c31 31 54 59 71 84c21 32 32 59 32 84c1 9 1 16 1 20c0 14 -3 21 -11 30l-8 3zM113 137c38 0 65 -13 77 -41v373h20v-359c32 16 54 27 93 27c26 0 35 -3 54 -13c13 -7 24 -20 27 -38l4 -25c0 -28 -16 -57 -45 -89 c-23 -25 -39 -44 -65 -68l-88 -79v199c-12 -28 -46 -63 -67 -87c-9 -11 -21 -22 -35 -33l-88 -79v644h20v-359c32 16 54 27 93 27zM90 106c-32 0 -48 -10 -70 -29v-194c31 31 54 59 71 84c21 32 32 59 32 84c1 9 1 16 1 20c0 14 -3 21 -11 30l-8 3z"};
+const G = {"E062":"M582 -120c0 32 26 58 58 58s58 -26 58 -58s-26 -58 -58 -58s-58 26 -58 58zM582 120c0 32 26 58 58 58s58 -26 58 -58s-26 -58 -58 -58s-58 26 -58 58zM158 96c51 0 73 -14 88 -49l16 -39c0 -17 -2 -30 -7 -40c-3 -11 -10 -21 -19 -31c-17 -18 -49 -43 -84 -43 c-55 0 -77 13 -112 44c-24 21 -35 55 -35 100c0 46 14 81 32 112c30 52 71 79 137 93l36 6l26 2c154 0 235 -68 274 -182c11 -32 18 -68 18 -107c0 -103 -26 -182 -68 -250c-89 -145 -234 -230 -412 -288l-30 -5c-9 0 -14 3 -14 8c3 10 5 11 10 16c35 15 70 30 96 44l78 43 c96 57 162 136 197 258c9 33 17 60 22 100c3 22 5 35 6 39c-7 69 -16 115 -23 140s-4 22 -16 40c-8 12 -19 23 -31 34c-24 21 -62 44 -118 44c-48 0 -84 -8 -113 -28c-28 -19 -42 -44 -42 -73v-16c2 -5 3 -9 4 -11c24 22 52 39 84 39z","E081":"M68 -250v36c23 0 40 6 49 18c8 14 12 33 12 57v250l-82 -129l-27 13l107 255h128v-394c0 -24 5 -42 14 -53s25 -17 47 -17v-36h-248z","E086":"M284 -91c0 37 -28 92 -67 92c-35 0 -65 -54 -65 -111c0 -52 22 -104 68 -104c47 0 64 68 64 123zM230 214c-36 0 -90 -33 -90 -184l2 -36c40 24 81 36 120 36c80 0 140 -48 140 -121c0 -99 -99 -159 -182 -159c-160 0 -200 173 -200 244c0 21 2 43 7 71l10 35 c26 85 73 115 98 126c41 19 74 24 103 24c93 0 142 -63 142 -105c0 -58 -52 -72 -73 -72c-33 0 -59 24 -65 35c-3 5 -6 14 -7 25l11 30c6 15 9 27 9 35c0 11 -9 16 -25 16z","E088":"M195 -214c76 0 88 58 90 68c0 34 -35 60 -57 73l-52 29c-21 10 -32 17 -34 20c-39 -33 -58 -54 -62 -92c5 -23 23 -98 115 -98zM301 135c0 61 -72 76 -113 76c-40 0 -77 -17 -77 -51c3 -21 15 -38 26 -50c17 -15 33 -26 48 -34l65 -28c34 27 51 56 51 87zM176 -250 c-57 0 -166 26 -166 132c0 47 30 86 89 116c-33 15 -79 60 -79 119c0 79 85 132 178 132h18c5 0 21 1 28 -1c25 0 126 -30 126 -110c0 -37 -23 -76 -69 -116c43 -25 83 -71 83 -119c0 -101 -118 -153 -208 -153z","E089":"M139 107c0 -51 22 -104 66 -104c38 0 64 48 64 110c0 50 -31 100 -64 100c-40 0 -66 -56 -66 -106zM114 -74c40 0 72 -27 72 -65c0 -8 -3 -19 -9 -34l-7 -16l-5 -15c2 -8 12 -12 31 -12c56 0 84 73 84 219c-32 -24 -71 -36 -119 -36c-29 0 -56 6 -79 20 c-51 26 -57 78 -62 108c0 64 56 155 188 155c158 0 197 -151 197 -237c0 -145 -92 -263 -207 -263c-109 0 -155 68 -155 101c0 46 33 75 71 75z","E082":"M124 -185c-18 0 -55 -14 -65 -65h-36l-3 30c0 25 6 45 18 63c11 19 22 30 39 43l121 82l37 29c15 11 27 29 38 54c12 24 18 47 18 70c0 40 -19 88 -94 88c-25 0 -32 0 -50 -8c-14 -5 -23 -12 -26 -22c3 -9 7 -15 10 -18l24 -17c12 -7 17 -11 27 -21c5 -7 7 -16 7 -27 c0 -12 0 -57 -79 -74c-30 0 -76 26 -76 94c0 66 81 135 197 135c72 0 181 -32 181 -150c0 -53 -32 -95 -113 -133l-91 -41c-26 -11 -45 -23 -57 -37l49 7c84 0 115 -41 148 -41c20 0 33 20 39 61h35c0 -152 -68 -168 -114 -168c-17 0 -65 0 -79 7h10l-28 17 c-49 37 -69 40 -87 42z","E083":"M208 250c97 0 177 -52 177 -116c0 -69 -40 -111 -118 -125c56 -5 125 -44 125 -116c0 -31 -10 -57 -31 -78c-19 -21 -45 -38 -78 -49l-50 -11c-15 -3 -36 -7 -55 -7c-50 0 -86 16 -113 38c-16 10 -23 18 -34 34c-7 13 -11 25 -11 38c0 43 27 83 68 83l3 -2 c61 0 75 -42 75 -70c0 -19 -24 -42 -26 -57c7 -17 20 -25 37 -25c44 0 94 29 94 78c0 75 -34 125 -138 125v36c84 0 131 22 131 98c0 54 -37 88 -87 88c-26 0 -43 -7 -51 -22c15 -22 44 -16 44 -70c0 -37 -37 -62 -71 -62c-22 0 -69 15 -69 76c0 79 101 116 178 116z","E4E3":"M0 -115v105c0 9 1 10 10 10h280c9 0 10 -1 10 -10v-105c0 -9 -1 -10 -10 -10h-280c-9 0 -10 1 -10 10z","E4E4":"M0 10v105c0 9 1 10 10 10h280c9 0 10 -1 10 -10v-105c0 -9 -1 -10 -10 -10h-280c-9 0 -10 1 -10 10z","E4E5":"M107 292c-13 24 -30 49 -52 71c-1 1 0 2 0 3l-2 2c3 3 4 4 6 4c12 0 26 -7 40 -20s44 -40 89 -81c26 -24 28 -29 46 -47c4 -4 8 -9 10 -14c6 -8 8 -16 8 -27c0 -19 -12 -40 -36 -61c-28 -23 -49 -38 -61 -73c-4 -11 -7 -27 -10 -50c13 -43 34 -83 59 -121 c31 -47 59 -79 101 -129c-8 0 -26 7 -54 20l-62 29l-21 6l-23 1c-25 0 -45 -10 -60 -30l-4 -14l-1 -12c0 -33 20 -56 39 -78c8 -9 17 -18 26 -26c17 -15 27 -24 28 -30l-3 -3c-11 5 -19 10 -25 15c-9 3 -37 21 -45 26c-24 14 -45 32 -63 51c-19 21 -37 44 -37 71 c0 63 27 95 80 95c41 0 86 -18 136 -52c-19 26 -37 48 -55 66c-23 23 -48 44 -73 65c-28 23 -47 40 -58 53s-17 26 -18 39c75 64 113 125 113 183c0 27 -7 48 -18 68z","E4E6":"M0 123c7 34 33 56 69 60c29 -3 43 -9 53 -29c4 -8 7 -15 10 -22c0 -21 -1 -25 -11 -35c-5 -8 -18 -14 -40 -20l12 -3l15 -1c44 0 97 26 122 56c10 11 18 26 24 42c7 1 15 2 22 3l-140 -424h-36l111 330c-10 -6 -27 -12 -53 -16l-52 -8h-10l-20 1c-1 0 -8 3 -21 6 c-37 9 -55 28 -55 60z","E4E7":"M133 -111c0 -33 -21 -50 -52 -55c10 -3 18 -4 25 -4c40 0 69 24 90 47l66 197c-36 -18 -64 -25 -112 -25c-23 0 -38 3 -45 8c-37 7 -55 27 -55 59c8 35 30 54 68 58c45 -6 49 -13 64 -48c0 -3 1 -5 1 -7c0 -27 -25 -46 -52 -49c6 -4 15 -6 26 -6c32 2 62 14 88 29 c32 19 44 36 59 71l7 1l10 2h4c-72 -220 -143 -439 -215 -659h-37l108 324c-20 -13 -51 -20 -82 -20c-21 0 -35 4 -43 10c-37 6 -55 26 -55 58c8 35 31 56 68 60c43 -8 48 -13 64 -51z","E050":"M441 -245c-23 -4 -48 -6 -76 -6c-59 0 -102 7 -130 20c-88 42 -150 93 -187 154c-26 44 -43 103 -48 176c0 6 -1 13 -1 19c0 54 15 111 45 170c29 57 65 106 110 148s96 85 153 127c-3 16 -8 46 -13 92c-4 43 -5 73 -5 89c0 117 16 172 69 257c34 54 64 82 89 82 c21 0 43 -30 69 -92s39 -115 41 -159v-15c0 -109 -21 -162 -67 -241c-13 -20 -63 -90 -98 -118c-13 -9 -25 -19 -37 -29l31 -181c8 1 18 2 28 2c58 0 102 -12 133 -35c59 -43 92 -104 98 -184c1 -7 1 -15 1 -22c0 -123 -87 -209 -181 -248c8 -57 17 -110 25 -162 c5 -31 6 -58 6 -80c0 -30 -5 -53 -14 -70c-35 -64 -88 -99 -158 -103c-5 0 -11 -1 -16 -1c-37 0 -72 10 -108 27c-50 24 -77 59 -80 105v11c0 29 7 55 20 76c18 28 45 42 79 44h6c49 0 93 -42 97 -87v-9c0 -51 -34 -86 -105 -106c17 -24 51 -36 102 -36c62 0 116 43 140 85 c9 16 13 41 13 74c0 20 -1 42 -5 67c-8 53 -18 106 -26 159zM461 939c-95 0 -135 -175 -135 -286c0 -24 2 -48 5 -71c50 39 92 82 127 128c40 53 60 100 60 140v8c-4 53 -22 81 -55 81h-2zM406 119l54 -326c73 25 110 78 110 161c0 7 0 15 -1 23c-7 95 -57 142 -151 142h-12 zM382 117c-72 -2 -128 -47 -128 -120v-7c2 -46 43 -99 75 -115c-3 -2 -7 -5 -10 -10c-70 33 -116 88 -123 172v11c0 68 44 126 88 159c23 17 49 29 78 36l-29 170c-21 -13 -52 -37 -92 -73c-50 -44 -86 -84 -109 -119c-45 -69 -67 -130 -67 -182v-13c5 -68 35 -127 93 -176 s125 -73 203 -73c25 0 50 3 75 9c-19 111 -36 221 -54 331z","E084":"M20 -78c84 97 114 180 134 329h170c-13 -32 -82 -132 -99 -151l-84 -97c-33 -36 -59 -63 -80 -81h162v102l127 123v-225h57v-39h-57v-34c0 -43 19 -65 57 -65v-34h-244v36c48 0 60 26 60 70v27h-203v39z","E0A2":"M198 133c102 0 207 -45 207 -133c0 -92 -118 -133 -227 -133c-101 0 -178 46 -178 133c0 88 93 133 198 133zM293 -21c0 14 -3 29 -8 44c-7 20 -18 38 -33 54c-20 21 -43 31 -68 31l-20 -2c-15 -5 -27 -14 -36 -28c-4 -9 -6 -17 -8 -24s-3 -16 -3 -27c0 -15 3 -34 9 -57 s18 -41 34 -55c15 -15 36 -23 62 -23c4 0 10 1 18 2c19 5 32 15 40 30s13 34 13 55z","E0A3":"M278 64c0 22 -17 39 -43 39c-12 0 -26 -3 -41 -10c-85 -43 -165 -94 -165 -156c5 -25 15 -32 49 -32c67 11 200 95 200 159zM0 -36c0 68 73 174 200 174c66 0 114 -39 114 -97c0 -84 -106 -173 -218 -173c-64 0 -96 32 -96 96z","E0A4":"M0 -39c0 68 73 172 200 172c66 0 114 -37 114 -95c0 -84 -106 -171 -218 -171c-64 0 -96 30 -96 94z","E240":"M179 -646c15 29 29 55 46 102c18 49 30 108 30 138c0 105 -80 173 -168 200c-18 5 -47 9 -87 16v190h22c8 0 33 -61 71 -95c4 -3 -2 3 61 -56c62 -58 122 -137 122 -241c0 -38 -13 -106 -35 -163c-20 -51 -43 -99 -66 -132c-6 -5 -10 -7 -13 -7s-5 2 -5 5l4 10 c1 3 14 25 18 33z","E242":"M206 -748c32 48 49 100 49 149c0 89 -55 168 -168 203c-18 5 -47 9 -87 16v190v190h22c8 0 33 -61 71 -95c4 -3 -2 3 61 -56c62 -58 122 -137 122 -241c0 -32 -7 -65 -17 -96c11 -29 17 -60 17 -94c0 -71 -32 -148 -67 -190c-6 -5 -10 -7 -13 -7s-5 2 -5 5l4 10 c1 3 6 8 11 16zM248 -463c4 18 7 38 7 57c0 105 -80 173 -168 200c-11 3 -27 6 -47 9c9 -17 23 -61 53 -88c4 -3 -2 3 61 -56c36 -33 71 -74 94 -122z","E241":"M179 646c-4 8 -17 30 -18 33l-4 10c0 3 2 5 5 5s7 -2 13 -7c23 -33 46 -81 66 -132c22 -57 35 -125 35 -163c0 -104 -60 -183 -122 -241c-63 -59 -57 -53 -61 -56c-38 -34 -63 -95 -71 -95h-22v190c40 7 69 11 87 16c88 27 168 95 168 200c0 30 -12 89 -30 138 c-17 47 -31 73 -46 102z","E243":"M216 730c-5 8 -10 13 -11 16l-4 10c0 3 2 5 5 5s7 -2 13 -7c35 -42 57 -101 57 -172c0 -34 -6 -65 -17 -94c10 -31 17 -64 17 -96c0 -104 -60 -183 -122 -241c-63 -59 -57 -53 -61 -56c-38 -34 -63 -95 -71 -95h-22v190v190c40 7 69 11 87 16c116 36 175 111 175 197 c0 44 -15 91 -46 137zM248 463c-23 -48 -58 -89 -94 -122c-63 -59 -57 -53 -61 -56c-30 -27 -44 -71 -53 -88c20 3 36 6 47 9c88 27 168 95 168 200c0 19 -3 39 -7 57z","E262":"M136 186v169h17v-164l44 14v-91l-44 -14v-165l44 12v-91l-44 -13v-155h-17v150l-76 -22v-155h-17v149l-43 -13v90l43 14v167l-43 -14v92l43 13v169h17v-163zM60 73v-167l76 22v168z","E260":"M20 110c32 16 54 27 93 27c26 0 35 -3 54 -13c13 -7 24 -20 27 -38l4 -25c0 -28 -16 -57 -45 -89c-23 -25 -39 -44 -65 -68l-88 -79v644h20v-359zM90 106c-32 0 -48 -10 -70 -29v-194c31 31 54 59 71 84c21 32 32 59 32 84c0 9 1 16 1 20c0 14 -3 21 -11 30l-8 3z","E261":"M0 -188v539h18v-191l139 22v-533h-17v186zM18 -100l122 17v176l-122 -19v-174z","E263":"M0 120h74v-54l15 -17h79l15 16v55h74v-72h-59l-25 -28v-38l25 -32h59v-70h-75v55l-14 15h-80l-14 -15v-55h-74v72h60l26 30v38l-28 29h-58v71z","E264":"M280 106c-32 0 -48 -10 -70 -29v-194c31 31 54 59 71 84c21 32 32 59 32 84c1 9 1 16 1 20c0 14 -3 21 -11 30l-8 3zM113 137c38 0 65 -13 77 -41v373h20v-359c32 16 54 27 93 27c26 0 35 -3 54 -13c13 -7 24 -20 27 -38l4 -25c0 -28 -16 -57 -45 -89 c-23 -25 -39 -44 -65 -68l-88 -79v199c-12 -28 -46 -63 -67 -87c-9 -11 -21 -22 -35 -33l-88 -79v644h20v-359c32 16 54 27 93 27zM90 106c-32 0 -48 -10 -70 -29v-194c31 31 54 59 71 84c21 32 32 59 32 84c1 9 1 16 1 20c0 14 -3 21 -11 30l-8 3z"};
 const $ = id => document.getElementById(id);
 
 // ---- Read one line of zhiyin
 const STEP = {C:0, D:1, E:2, F:3, G:4, A:5, B:6}, SEMI = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
 const ACC = {'#':1, '##':2, b:-1, bb:-2, '=':0};
 const beats = n => String(Math.round(n * 1000) / 1000) + (n === 1 ? ' beat' : ' beats');
+const SHARPS = 'FCGDAEB', TIMES = ['2/4', '3/4', '4/4', '3/8', '6/8', '9/8', '12/8'];
+const MAJOR = {Cb:-7, Gb:-6, Db:-5, Ab:-4, Eb:-3, Bb:-2, F:-1, C:0, G:1, D:2, A:3, E:4, B:5, 'F#':6, 'C#':7};
+const MINOR = {Ab:-7, Eb:-6, Bb:-5, F:-4, C:-3, G:-2, D:-1, A:0, E:1, B:2, 'F#':3, 'C#':4, 'G#':5, 'D#':6, 'A#':7};
 function read(text) {
   const bars = [[]];
-  let time = 4, tempo = 120;
-  const fail = error => ({bars: bars.filter(b => b.length), error, time, tempo});
+  let time = '4/4', tempo = 120, key = 0, part = null, plays = 'piano';
+  const fail = error => ({bars: bars.filter(b => b.length), error, time, tempo, key, plays});
   let from = 0; // where each line's words begin in the text, so that a note knows its place
   const placed = text.split('\n').map(raw => {
     const l = raw.replace(/\/\/.*/, ''), at = from + l.length - l.trimStart().length;
     from += raw.length + 1;
     return {at, l: l.trim()};
   }).filter(p => p.l), lines = placed.map(p => p.l);
-  while (/^(time|tempo)\b/.test(lines[0])) {
-    const l = lines.shift(), t = l.match(/^time\s+([234])\/4$/), b = l.match(/^tempo\s+(\d+)$/);
-    if (t) time = +t[1];
+  while (/^(time|tempo|key|part)\b(?!\s*:)/.test(lines[0])) {
+    const l = lines.shift(), t = l.match(/^time\s+(\d+\/\d+)$/), b = l.match(/^tempo\s+(\d+)$/);
+    const k = l.match(/^key\s+([A-G][#b]?)\s+(major|minor)$/), p = l.match(/^part\s+([a-z]\w*)\s+(\w+)$/);
+    const sharps = k && (k[2] === 'major' ? MAJOR : MINOR)[k[1]];
+    if (t && TIMES.includes(t[1])) time = t[1];
     else if (b && b[1] >= 30 && b[1] <= 300) tempo = +b[1];
-    else return fail(l.startsWith('time') ? 'This demo knows time 2/4, 3/4 and 4/4.' : 'This demo plays tempos from 30 to 300, such as tempo 100.');
+    else if (k && sharps !== undefined) key = sharps;
+    else if (p && part) return fail('This demo plays one part. Keep a single part line.');
+    else if (p && Object.hasOwn(BANKS, p[2])) { part = p[1]; plays = p[2]; }
+    else return fail({time: `This demo knows time ${TIMES.slice(0, -1).join(', ')} and ${TIMES.at(-1)}.`, tempo: 'This demo plays tempos from 30 to 300, such as tempo 100.',
+      key: 'Write a key like key G major or key E minor.', part: 'This demo plays the piano, violin and cello. Write a line like part vn violin.'}[l.match(/^\w+/)[0]]);
   }
   const line = lines[0] || '';
-  const head = line.match(/^[a-z]\w*(\.\w+)?\s*:/);
-  if (!head) return fail('Start with a name and a colon, like melody:');
-  if (lines.length > 1) return fail('This demo reads one line of notes. Keep them all on the melody line.');
-  let oct = null, len = null, dot = false, held = {};
+  const head = line.match(/^([a-z]\w*)(\.\w+)?\s*:/);
+  if (!head) return fail(`Start with a name and a colon, like ${part || 'melody'}:`);
+  if (part && head[1] !== part) return fail(`The part is called ${part}, so start its line with ${part}:`);
+  if (lines.length > 1) return fail('This demo reads one line of notes. Keep them all on the ' + head[1] + ' line.');
+  const low = plays === 'cello' ? 2 : 3, high = plays === 'cello' ? 4 : 6;
+  const signed = l => key > 0 && SHARPS.indexOf(l) < key ? 1 : key < 0 && SHARPS.indexOf(l) >= 7 + key ? -1 : 0;
+  const NOTIE = 'A tie (~) joins two notes of the same pitch.';
+  let oct = null, len = null, dot = false, held = {}, before = null;
   const first = placed.at(-1).at + head[0].length;
   for (const {0: t, index} of line.slice(head[0].length).matchAll(/\||[^\s|]+/g)) {
     const src = [first + index, first + index + t.length];
@@ -307,10 +320,12 @@ function read(text) {
     if (q) {
       if (q[1]) { len = +q[1]; dot = !!q[2]; }
       if (len === null) return fail('The first rest needs a length, like r/4.');
+      if (before?.tie) return fail(NOTIE);
+      before = null;
       bars.at(-1).push({src, rest: true, len, dot, beats: 4 / len * (dot ? 1.5 : 1)});
       continue;
     }
-    const m = t.match(/^([A-G])(##|#|bb|b|=)?(\d)?(?:\/(16|8|4|2|1)(\.)?)?$/);
+    const m = t.match(/^([A-G])(##|#|bb|b|=)?(\d)?(?:\/(16|8|4|2|1)(\.)?)?(~)?$/);
     if (!m) {
       if (/^[a-g](?![a-z])/.test(t)) return fail(`Notes are capital letters: write ${t[0].toUpperCase() + t.slice(1)}, not ${t}.`);
       if (/^[A-G][#b=]*\d?\//.test(t)) return fail(`In ${t}, the length after / can be 1, 2, 4, 8 or 16, with a dot if you need one.`);
@@ -319,16 +334,22 @@ function read(text) {
     if (m[3]) oct = +m[3];
     if (m[4]) { len = +m[4]; dot = !!m[5]; }
     if (oct === null || len === null) return fail(`The first note needs an octave and a length, like ${m[1]}4/4.`);
-    if (oct < 3 || oct > 6) return fail(`This demo draws octaves 3 to 6, so ${t} is out of range.`);
-    const key = m[1] + oct;
-    if (m[2]) held[key] = ACC[m[2]];
-    bars.at(-1).push({src, name: m[1] + ({1: '#', 2: '##', [-1]: 'b', [-2]: 'bb'}[held[key]] || '') + oct, step: STEP[m[1]] + 7 * oct, midi: 12 * (oct + 1) + SEMI[m[1]] + (held[key] || 0), acc: m[2], len, dot, beats: 4 / len * (dot ? 1.5 : 1)});
+    if (oct < low || oct > high) return fail(`This demo draws octaves ${low} to ${high} for the ${plays}, so ${t} is out of range.`);
+    // A plain letter follows the bar, then the key. The score prints a sign only where it changes something.
+    const at = m[1] + oct, now = held[at] ?? signed(m[1]), tied = before?.tie && before.at === at && !m[2] ? before.alter : null;
+    const alter = m[2] ? ACC[m[2]] : tied ?? now, midi = 12 * (oct + 1) + SEMI[m[1]] + alter;
+    if (m[2]) held[at] = alter;
+    if (before?.tie && before.midi !== midi) return fail(NOTIE);
+    before = {src, at, alter, tie: !!m[6], held: !!before?.tie, name: m[1] + ({1: '#', 2: '##', [-1]: 'b', [-2]: 'bb'}[alter] || '') + oct, step: STEP[m[1]] + 7 * oct, midi, acc: m[2] && (alter !== now || m[2] === '=') ? m[2] : undefined, len, dot, beats: 4 / len * (dot ? 1.5 : 1)};
+    bars.at(-1).push(before);
   }
   const full = bars.filter(b => b.length);
   if (!full.length) return fail('Add a note after the colon, like C4/4.');
-  const i = full.findIndex(b => Math.abs(b.reduce((a, n) => a + n.beats, 0) - time) > 1e-6);
-  if (i >= 0) return fail(`Bar ${i + 1} has ${beats(full[i].reduce((a, n) => a + n.beats, 0))}, but ${time}/4 needs ${time}.`);
-  return {bars: full, error: null, time, tempo};
+  if (before?.tie) return fail(NOTIE);
+  const [need, unit] = time.split('/').map(Number), count = b => b.reduce((a, n) => a + n.beats, 0) * unit / 4;
+  const i = full.findIndex(b => Math.abs(count(b) - need) > 1e-6);
+  if (i >= 0) return fail(`Bar ${i + 1} has ${unit === 4 ? beats(count(full[i])) : beats(count(full[i])).replace('beat', 'eighth')}, but ${time} needs ${need}.`);
+  return {bars: full, error: null, time, tempo, key, plays};
 }
 
 // ---- Draw the score. One staff space is 10 units.
@@ -338,68 +359,121 @@ const ACCG = {'#':'E262', '##':'E263', b:'E260', bb:'E264', '=':'E261'};
 const adv = n => ({1:72, 2:54, 4:42, 8:34, 16:29})[n.len] + (n.dot ? 9 : 0) + (n.acc ? 12 : 0);
 // y of a pitch: B4 (step 34) sits on the middle line
 const REST = {1: 'E4E3', 2: 'E4E4', 4: 'E4E5', 8: 'E4E6', 16: 'E4E7'};
-function note(n, x, top) {
+// mid: the step on the middle line. beam: where a joined stem ends, {up, end}
+function note(n, x, top, mid = 34, beam) {
   if (n.rest) return sym(REST[n.len], x, top + (n.len === 1 ? 10 : 20)) + (n.dot ? `<circle cx="${x + 17}" cy="${top + 15}" r="2.1" stroke="none"/>` : '');
-  const y = top + 20 - (n.step - 34) * 5, up = n.step < 34, hw = n.len === 1 ? 17 : 12.4;
+  const y = top + 20 - (n.step - mid) * 5, up = beam ? beam.up : n.step < mid, hw = n.len === 1 ? 17 : 12.4;
   let s = `<circle class="halo" cx="${x + hw / 2}" cy="${y}" r="11" stroke="none"/>`;
   for (let l = top + 50; l <= y + 1; l += 10) s += rule(x - 4, l, x + hw + 4, l, 1.4);
   for (let l = top - 10; l >= y - 1; l -= 10) s += rule(x - 4, l, x + hw + 4, l, 1.4);
   if (n.acc) s += sym(ACCG[n.acc], x - (n.acc === 'bb' ? 17 : 13), y);
   s += sym(n.len === 1 ? 'E0A2' : n.len === 2 ? 'E0A3' : 'E0A4', x, y);
   if (n.len > 1) {
-    const sx = up ? x + 11.6 : x + .7, end = up ? Math.min(y - 35, top + 20) : Math.max(y + 35, top + 20);
+    const sx = up ? x + 11.6 : x + .7, end = beam ? beam.end : up ? Math.min(y - 35, top + 20) : Math.max(y + 35, top + 20);
     s += rule(sx, up ? y - 1.6 : y + 1.6, sx, end, 1.4);
-    if (n.len > 4) s += sym(n.len === 8 ? (up ? 'E240' : 'E241') : (up ? 'E242' : 'E243'), sx - .6, end);
+    if (n.len > 4 && !beam) s += sym(n.len === 8 ? (up ? 'E240' : 'E241') : (up ? 'E242' : 'E243'), sx - .6, end);
   }
-  if (n.dot) s += `<circle cx="${x + hw + 6}" cy="${n.step % 2 ? y : y - 5}" r="2.1" stroke="none"/>`;
+  if (n.dot) s += `<circle cx="${x + hw + 6}" cy="${(n.step - mid) % 2 ? y : y - 5}" r="2.1" stroke="none"/>`;
   return s;
 }
+// Eighths and sixteenths that share a beat are joined. at: their x, by place in the bar
+function beams(bar, at, top, mid, span) {
+  const groups = [], of = [];
+  let t = 0, g = null;
+  bar.forEach((n, i) => {
+    const slot = Math.floor(t / span + 1e-6);
+    if (n.rest || n.len < 8) g = null;
+    else if (g?.slot === slot) g.push(i);
+    else groups.push(g = Object.assign([i], {slot}));
+    t += n.beats;
+  });
+  let s = '';
+  for (const g of groups) {
+    if (g.length < 2) continue;
+    const ys = g.map(i => top + 20 - (bar[i].step - mid) * 5), far = g.map(i => bar[i].step - mid).reduce((a, b) => Math.abs(b) > Math.abs(a) ? b : a);
+    const up = far < 0, d = up ? -1 : 1, xs = g.map(i => at[i] + (up ? 11.6 : .7)), wide = xs.at(-1) - xs[0];
+    const lean = Math.max(-7, Math.min(7, (ys.at(-1) - ys[0]) * .3)) / wide, line = x => lean * (x - xs[0]);
+    const base = ys.map((y, k) => y + d * 28 - line(xs[k])).reduce((a, b) => up ? Math.min(a, b) : Math.max(a, b));
+    const bar1 = (a, b, off) => { const p = x => base + line(x) - d * off; s += `<path d="M${a} ${p(a)}L${b} ${p(b)}V${p(b) - d * 5}L${a} ${p(a) - d * 5}Z" stroke="none"/>`; };
+    g.forEach((i, k) => of[i] = {up, end: base + line(xs[k]) - d * 1});
+    bar1(xs[0] - .7, xs.at(-1) + .7, 0);
+    g.forEach((i, k) => {
+      if (bar[i].len !== 16) return;
+      const next = bar[g[k + 1]]?.len === 16, last = bar[g[k - 1]]?.len === 16;
+      if (next) bar1(xs[k] - .7, xs[k + 1] + .7, 8);
+      else if (!last) k ? bar1(xs[k] - 9, xs[k] + .7, 8) : bar1(xs[k] - .7, xs[k] + 9, 8);
+    });
+  }
+  return {of, s};
+}
+const tieLine = (x1, x2, y, up) => { const d = up ? 1 : -1, m = (x1 + x2) / 2; return `<path d="M${x1} ${y}Q${m} ${y + d * 11} ${x2} ${y}Q${m} ${y + d * 8} ${x1} ${y}Z" stroke-width=".6"/>`; };
 function draw(score, current) {
-  const W = Math.max(score.clientWidth / 1.15, 200), start = 66, rowStart = 40, rows = [];
+  const bass = current.plays === 'cello', mid = bass ? 22 : 34, [num, den] = current.time.split('/'), key = current.key;
+  const keyW = Math.abs(key) * 10 + (key ? 4 : 0), rowStart = 40 + keyW, start = rowStart + 26 + (num.length - 1) * 18;
+  const W = Math.max(score.clientWidth / 1.15, 200), rows = [];
   const bw = b => b.reduce((a, n) => a + adv(n), 22);
   for (const b of current.bars) {
     const r = rows.at(-1);
     if (r && r.w + bw(b) <= W) { r.bars.push(b); r.w += bw(b); }
     else rows.push({bars: [b], w: (rows.length ? rowStart : start) + bw(b)});
   }
-  if (!rows.length) rows.push({bars: [], w: 120});
+  if (!rows.length) rows.push({bars: [], w: start + 54});
   const w = Math.max(W, ...rows.map(r => r.w)) + 2, H = 112;
+  // the key: sharps from F, flats from B, each at its usual height
+  const signs = [...(key < 0 ? 'BEADGCF' : SHARPS)].slice(0, Math.abs(key)).map((l, i) =>
+    sym(key < 0 ? 'E260' : 'E262', 36 + i * 10, 0).replace(/ 0\)/, ` ${20 - ((key < 0 ? [34, 37, 33, 36, 32, 35, 31] : [38, 35, 39, 36, 33, 37, 34])[i] - 34 - (bass ? 2 : 0)) * 5})`)).join('');
   let s = '', k = 0;
   rows.forEach((r, i) => {
     const top = i * H + 36, x0 = i ? rowStart : start, fixed = r.bars.length * 22;
     const natural = r.w - x0 - fixed, room = w - 2 - x0 - fixed;
     const z = natural ? Math.min(room / natural, 1.7) : 1;
-    let x = x0, g = '';
+    let x = x0, g = '', tie = null;
+    const first = r.bars[0]?.[0], yOf = n => top + 20 - (n.step - mid) * 5;
+    if (first?.held) tie = x0 - 12;
     for (const b of r.bars) {
       x += 8;
-      for (const n of b) { g += `<g data-n="${k++}">${note(n, x + (n.acc ? 12 : 0), top)}</g>`; x += adv(n) * z; }
+      const at = b.map(n => { const here = x + (n.acc ? 12 : 0); x += adv(n) * z; return here; });
+      const joined = beams(b, at, top, mid, den === '8' ? 1.5 : 1);
+      b.forEach((n, j) => {
+        const under = n.step < mid, y = yOf(n) + (under ? 8 : -8);
+        if (n.held && tie !== null) g += tieLine(tie, at[j] + 3, y, under);
+        g += `<g data-n="${k++}">${note(n, at[j], top, mid, joined.of[j])}</g>`;
+        tie = n.tie ? at[j] + 10 : null;
+        if (n.tie && b === r.bars.at(-1) && j === b.length - 1) g += tieLine(tie, x + 14, y, under);
+      });
+      g += joined.s;
       x += 14;
       g += rule(x, top, x, top + 40, b === current.bars.at(-1) ? 3 : 1.4);
     }
-    const end = r.bars.length ? x : w - 2;
+    const end = r.bars.length ? x : w - 2, digits = (t, y) => [...t].map((c, q) => sym('E08' + c, rowStart + q * 19 + (num.length - t.length) * 9.5, y)).join('');
     for (let l = 0; l < 5; l++) s += rule(0, top + l * 10, end, top + l * 10, 1.1);
-    s += sym('E050', 5, top + 30) + (i ? '' : sym('E08' + current.time, 40, top + 10) + sym('E084', 40, top + 30)) + g;
+    s += sym(bass ? 'E062' : 'E050', 5, top + (bass ? 10 : 30)) + `<g transform="translate(0 ${top})">${signs}</g>` + (i ? '' : digits(num, top + 10) + digits(den, top + 30)) + g;
   });
   score.setAttribute('viewBox', `0 0 ${w} ${rows.length * H}`);
   score.setAttribute('width', '100%');
   score.innerHTML = `<g fill="${ink}" stroke="${ink}">${s}</g>`;
 }
-// ---- Sound: a grand piano for the editors, plucked strings for the ensemble preview. Only one thing plays at a time.
+// ---- Sound: a piano, a violin and a cello for the editors, plucked strings for the ensemble preview. Only one thing plays at a time.
 let ctx, cache = {}, stopNow = null;
 // Salamander Grand Piano (Alexander Holm, CC BY 3.0): one sample every three semitones, loaded on the first Play.
-const KEYS = ['A0','C1','Ds1','Fs1','A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7','Ds7','Fs7','A7','C8'];
-const keyMidi = k => 12 * (+k.slice(-1) + 1) + {C: 0, D: 2, F: 5, A: 9}[k[0]] + (k[1] === 's' ? 1 : 0);
-let piano = null;
-function loadPiano() {
-  return piano ||= Promise.all(KEYS.map(async k => {
-    const r = await fetch(`piano/${k}.mp3`);
+// Violin and cello: GeneralUser GS (S. Christian Collins), the playground's own sounds. Each loads on its first Play.
+const BANKS = {
+  piano: {keys: 'A0 C1 Ds1 Fs1 A1 C2 Ds2 Fs2 A2 C3 Ds3 Fs3 A3 C4 Ds4 Fs4 A4 C5 Ds5 Fs5 A5 C6 Ds6 Fs6 A6 C7 Ds7 Fs7 A7 C8', fade: .22},
+  violin: {keys: 'G3 As3 Cs4 E4 G4 As4 Cs5 E5 G5 As5 Cs6 E6', fade: .07},
+  cello: {keys: 'C2 Ds2 Fs2 A2 C3 Ds3 Fs3 A3 C4 Ds4 Fs4 A4', fade: .07},
+};
+const keyMidi = k => 12 * (+k.slice(-1) + 1) + SEMI[k[0]] + (k[1] === 's' ? 1 : 0);
+function loadBank(name) {
+  const bank = BANKS[name];
+  return bank.loading ||= Promise.all(bank.keys.split(' ').map(async k => {
+    const r = await fetch(`${name}/${k}.mp3`);
     if (!r.ok) throw new Error(k);
     return [keyMidi(k), await ctx.decodeAudioData(await r.arrayBuffer())];
-  })).catch(() => piano = null);
+  })).then(list => { bank.samples = list; }, () => { bank.loading = null; });
 }
-function pianoNote(midi) {
-  let best = piano.samples[0];
-  for (const x of piano.samples) if (Math.abs(x[0] - midi) < Math.abs(best[0] - midi)) best = x;
+function sampled(bank, midi) {
+  let best = bank.samples[0];
+  for (const x of bank.samples) if (Math.abs(x[0] - midi) < Math.abs(best[0] - midi)) best = x;
   return {buf: best[1], rate: 2 ** ((midi - best[0]) / 12)};
 }
 function pluck(midi) {
@@ -411,8 +485,8 @@ function pluck(midi) {
   for (let i = N; i < d.length; i++) d[i] = .4985 * (d[i - N] + (i > N ? d[i - N - 1] : 0));
   return cache[midi] = buf;
 }
-// events: {at, beats, midi, gain, i}
-async function perform(events, tempo, button, label, volume = .75, mark = () => {}, grand = false) {
+// events: {at, beats, midi, gain, i}; held: the note goes on from a tie, so only the mark moves
+async function perform(events, tempo, button, label, volume = .75, mark = () => {}, plays = null) {
   const again = button.textContent === 'Stop';
   stopNow?.();
   if (again || !events.length) return;
@@ -426,14 +500,13 @@ async function perform(events, tempo, button, label, volume = .75, mark = () => 
   button.textContent = 'Stop';
   ctx ||= new (window.AudioContext || window.webkitAudioContext)();
   try { await ctx.resume(); } catch {}
-  if (grand && !piano?.samples) {
-    if (!piano) button.textContent = 'Loading piano…';
-    const list = await loadPiano();
-    if (list) piano = {samples: list}; else piano = null;
+  const bank = BANKS[plays];
+  if (bank && !bank.samples) {
+    button.textContent = `Loading ${plays}…`;
+    await loadBank(plays);
     if (stopNow === mine) button.textContent = 'Stop';
   }
   if (stopNow !== mine) return;
-  const useGrand = grand && piano?.samples;
   master = ctx.createGain(); master.gain.value = volume; master.connect(ctx.destination);
   const beat = 60 / tempo, t0 = ctx.currentTime + .08;
   let end = 0;
@@ -441,12 +514,12 @@ async function perform(events, tempo, button, label, volume = .75, mark = () => 
     const when = t0 + e.at * beat, len = e.beats * beat;
     end = Math.max(end, e.at * beat + len);
     if (e.i !== undefined) timers.push(setTimeout(mark, (e.at * beat + .08) * 1000, e.midi === undefined ? null : e.i));
-    if (e.midi === undefined) continue;
+    if (e.midi === undefined || e.held) continue;
     const s = ctx.createBufferSource(), g = ctx.createGain();
-    if (useGrand) {
-      const n = pianoNote(e.midi);
+    if (bank?.samples) {
+      const n = sampled(bank, e.midi);
       s.buffer = n.buf; s.playbackRate.value = n.rate; s.connect(g); g.connect(master);
-      g.gain.setValueAtTime(e.gain ?? .9, when); g.gain.setTargetAtTime(0, when + len, .22);
+      g.gain.setValueAtTime(e.gain ?? .9, when); g.gain.setTargetAtTime(0, when + len, bank.fade);
       s.start(when); s.stop(when + len + 1.6);
     } else {
       s.buffer = pluck(e.midi); s.connect(g); g.connect(master);
@@ -480,7 +553,7 @@ function editor(root, {label = 'Your music, in zhiyin', save, onchange = () => {
     const c = me.current = read(src.value);
     msg.textContent = c.error || `${c.bars.length === 1 ? '1 bar' : c.bars.length + ' bars'}, every beat accounted for.`;
     msg.classList.toggle('bad', !!c.error);
-    q('.row span').textContent = `${c.tempo} beats a minute`;
+    q('.row span').textContent = `${c.tempo} ${c.time.endsWith('8') ? 'quarter notes' : 'beats'} a minute`;
     play.disabled = !c.bars.length;
     undo.hidden = !start || src.value === start;
     if (save) try { sessionStorage.setItem(save, src.value); } catch {}
@@ -510,12 +583,16 @@ function editor(root, {label = 'Your music, in zhiyin', save, onchange = () => {
 }
 function playPiece(piece, button, label, score, markText = () => {}) {
   let at = 0;
-  const notes = piece.bars.flat(), events = notes.map((n, i) => { const e = {at, beats: n.beats, midi: n.midi, i}; at += n.beats; return e; });
+  const notes = piece.bars.flat(), sound = notes.findIndex(n => !n.rest);
+  // a long silence before the first note is cut to one beat
+  const wait = notes.slice(0, Math.max(sound, 0)).reduce((a, n) => a + n.beats, 0), skip = sound > 0 ? Math.max(0, wait - 1) : 0;
+  const events = notes.map((n, i) => { const e = {at: at - skip, beats: n.beats, midi: n.midi, held: n.held, i}; at += n.beats; return e; }).filter(e => e.at >= 0);
+  events.forEach((e, k) => { if (!e.held) for (let j = k + 1; events[j]?.held; j++) e.beats += events[j].beats; });
   perform(events, piece.tempo, button, label, .75, i => {
     score.querySelectorAll('.on').forEach(g => g.classList.remove('on'));
     if (i !== null) score.querySelector(`[data-n="${i}"]`)?.classList.add('on');
     markText(notes[i]);
-  }, true);
+  }, piece.plays);
 }
 const widths = new WeakMap(), redraw = new WeakMap();
 const sizes = new ResizeObserver(list => { for (const {target: t} of list) if (t.clientWidth && widths.get(t) !== t.clientWidth) { widths.set(t, t.clientWidth); redraw.get(t)(); } });
@@ -587,7 +664,7 @@ const LEN = {1: 'whole', 2: 'half', 4: 'quarter', 8: 'eighth', 16: 'sixteenth'};
 const long = n => (n.dot ? 'dotted ' : '') + LEN[n.len] + (n.rest ? ' rest' : ' note');
 const a = s => (/^[aeiou]/.test(s) ? 'an ' : 'a ') + s;
 function differ(goal, mine) {
-  if (goal.time !== mine.time) return `The goal has ${goal.time} beats in a bar. Start with the line “time ${goal.time}/4”.`;
+  if (goal.time !== mine.time) return `The goal has ${goal.time.split('/')[0]} beats in a bar. Start with the line “time ${goal.time}”.`;
   for (let b = 0; b < goal.bars.length; b++) {
     if (!mine.bars[b]) return `Good so far. The goal goes on: bar ${b + 1} is still missing.`;
     let at = 1;
