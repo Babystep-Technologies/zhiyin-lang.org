@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every error, explained – zhiyin docs</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every message has a code. Find yours here, with a small text that causes it and what zhiyin says. An error stops the compiler until you correct it. A hint ">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{const t=localStorage.getItem("zhiyin-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="/docs/docs.css">
+<script src="/docs/docs.js" defer></script>
+</head>
+<body>
+<div class="alpha" role="note"><b>Alpha</b> zhiyin is in alpha and being actively developed. <a href="https://docs.google.com/forms/d/e/1FAIpQLSfFwLHeGc86Jh4mXFMCH-6eDe8663iaIBzuwKoV-C85Ru6aog/viewform" target="_blank" rel="noopener">Join the mailing list for updates</a></div>
+<header><div class="in">
+<a class="logo" href="/"><svg width="44" height="44" viewBox="0 0 400 400" aria-hidden="true"><path d="M60 2C150 -2 260 6 344 1Q398 2 399 58C402 140 396 262 400 342Q398 398 342 399C262 402 140 396 58 400Q2 398 1 342C-2 262 5 140 0 58Q2 4 60 2Z" fill="#B5382A"></path><g class="face"><ellipse cx="200" cy="64" rx="44" ry="34" fill="#F7F3EA"></ellipse><path d="M128 70L272 54" fill="none" stroke="#F7F3EA" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="200" cy="190" rx="134" ry="104" fill="#F7F3EA"></ellipse><path d="M66 196C66 330 140 378 200 380C260 378 334 330 334 196Z" fill="#F7F3EA"></path><path d="M92 236C118 262 150 252 168 242Q188 234 200 246Q212 234 232 242C250 252 282 262 308 236C304 312 254 352 200 354C146 352 96 312 92 236Z" fill="#B5382A"></path><g class="calm"><path d="M172 280Q200 316 228 280Z" fill="#F7F3EA" stroke="#F7F3EA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></g><path d="M100 138C120 114 156 104 200 104C244 104 280 114 300 138C268 126 232 126 200 132C168 126 132 126 100 138Z" fill="#B5382A"></path><g class="calm"><path d="M112 176Q140 210 168 176M232 176Q260 210 288 176" fill="none" stroke="#B5382A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="happy"><path d="M112 196Q140 160 168 196M232 196Q260 160 288 196" fill="none" stroke="#B5382A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="200" cy="292" rx="24" ry="26" fill="#F7F3EA"></ellipse></g></g></svg>zhiyin</a>
+<nav aria-label="Main"><a href="/docs/" aria-current="page">Docs</a><a href="/#learn">Learn</a><a href="/why.html">Why zhiyin</a><a href="https://playground.zhiyin-lang.org/">Playground</a></nav>
+<span class="theme" role="group" aria-label="Color theme"><button type="button" data-theme-choice="system" aria-pressed="false" title="Follow the system setting" aria-label="Follow the system setting"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" title="Day mode" aria-label="Day mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Night mode" aria-label="Night mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></span>
+</div></header>
+<div class="in docs">
+<aside><label class="find"><span>Search the docs</span><input type="search" id="find" placeholder="Search the docs" autocomplete="off" spellcheck="false"></label><div id="found" role="status" hidden></div>
+<details id="menu"><summary>All pages</summary><nav aria-label="Docs"><h2>Get started</h2><ul><li><a href="install.html">Install and first sound</a></li><li><a href="first-file.html">Your first file</a></li><li><a href="playground.html">The playground</a></li></ul><h2>How zhiyin works</h2><ul><li><a href="/docs/">The big picture</a></li><li><a href="core-ir.html">The Core IR</a></li><li><a href="outputs.html">The two outputs</a></li></ul><h2>Essentials <small>easy</small></h2><ul><li><a href="notes.html">Notes and octaves</a></li><li><a href="lengths.html">Lengths and rests</a></li><li><a href="bars.html">Bars and time</a></li><li><a href="keys.html">Keys and accidentals</a></li><li><a href="ties.html">Ties</a></li><li><a href="parts.html">Parts and blocks</a></li></ul><h2>Expression <small>medium</small></h2><ul><li><a href="dynamics.html">Dynamics</a></li><li><a href="slurs.html">Slurs and touch</a></li><li><a href="tempo.html">rit., accel. and fermata</a></li><li><a href="ornaments.html">Trills and ornaments</a></li><li><a href="chords.html">Chords</a></li><li><a href="two-hands.html">Two hands</a></li></ul><h2>Advanced</h2><ul><li><a href="voices.html">Two voices</a></li><li><a href="triplets.html">Triplets and runs</a></li><li><a href="pedal.html">Pedal</a></li><li><a href="free-time.html">Free time</a></li><li><a href="performance.html">How a performance is shaped</a></li></ul><h2>Reference</h2><ul><li><a href="zy.html">The zy command</a></li><li><a href="errors.html" aria-current=page>Every error, explained</a></li><li><a href="grammar.html">Grammar</a></li></ul></nav></details></aside>
+<main><article class="doc"><p class="crumb">Reference</p><h1>Every error, explained</h1>
+<p>Every message has a code. Find yours here, with a small text that causes it and what zhiyin says.</p>
+<p>An <b>error</b> stops the compiler until you correct it. A <b>hint</b> doesn’t: the piece still plays, and the hint tells you something zhiyin did that you may not expect.</p>
+<h2 id="letters-and-words">Letters and words</h2>
+<h3 id="e0101">E0101</h3>
+<p>A note, or the bass of a named chord, is written with a small letter.</p>
+<pre class="plain" tabindex="0">melody: bb4/4 C5 D E</pre>
+<pre class="plain" tabindex="0">E0101: Error 1:9 notes use capital letters
+help: write Bb4 (B-flat)</pre>
+<h3 id="e0102">E0102</h3>
+<p>A letter that is not a note, such as <code>H</code>, the German name of B.</p>
+<pre class="plain" tabindex="0">melody: H4/1</pre>
+<pre class="plain" tabindex="0">E0102: Error 1:9 `H` is not a note letter
+help: in German notation H means B; zhiyin uses A to G</pre>
+<h3 id="e0103">E0103</h3>
+<p>The number after <code>/</code> is not a length, or the length has more than two dots.</p>
+<pre class="plain" tabindex="0">melody: C4/3</pre>
+<pre class="plain" tabindex="0">E0103: Error 1:11 `/3` is not a note length
+help: lengths are 1, 2, 4, 8, 16, 32 or 64; three in the time of two is `triplet { C5/8 D E }`</pre>
+<h3 id="e0104">E0104</h3>
+<p>A word starts like a note but cannot be read as one.</p>
+<pre class="plain" tabindex="0">melody: C4x/4</pre>
+<pre class="plain" tabindex="0">E0104: Error 1:9 `C4x/4` is not a note
+help: a note is a letter, then an accidental, an octave and a length, such as Bb4/8</pre>
+<h3 id="e0105">E0105</h3>
+<p>A character or a word that means nothing in zhiyin.</p>
+<pre class="plain" tabindex="0">melody: C4/1 %</pre>
+<pre class="plain" tabindex="0">E0105: Error 1:14 `%` is not a note, a name or a number
+help: remove it, or check it for a typo</pre>
+<h3 id="e0106">E0106</h3>
+<p>A text in quotes holds a character that cannot be printed. (<code>␇</code> in the example stands for one, U+0007.)</p>
+<pre class="plain" tabindex="0">title "Minuet␇"
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0106: Error 1:14 a string can't contain the control character U+0007
+help: remove it</pre>
+<h3 id="e0107">E0107</h3>
+<p>A rest is written with an octave.</p>
+<pre class="plain" tabindex="0">melody: r4</pre>
+<pre class="plain" tabindex="0">E0107: Error 1:9 a rest has no octave
+help: write `r/4`, or just `r` once a length is set</pre>
+<h3 id="e0108">E0108</h3>
+<p><code>R</code>, a rest of a whole bar, is written with a length.</p>
+<pre class="plain" tabindex="0">melody: R/1</pre>
+<pre class="plain" tabindex="0">E0108: Error 1:9 `R` rests a whole bar and takes no length
+help: write `R`, or `r/1` for a rest of one whole note</pre>
+<h3 id="e0109">E0109</h3>
+<p>A <code>~</code> is in a place where it cannot tie: after a space, doubled, before the end of its note, or on a rest.</p>
+<pre class="plain" tabindex="0">melody: R~</pre>
+<pre class="plain" tabindex="0">E0109: Error 1:10 a rest cannot be tied
+help: remove the `~`</pre>
+<h3 id="e0110">E0110</h3>
+<p>A chord is opened with <code>[</code> and never closed.</p>
+<pre class="plain" tabindex="0">melody: [C4 E4 G4</pre>
+<pre class="plain" tabindex="0">E0110: Error 1:9 the chord opened here is not closed
+help: write `]` after the last pitch, such as `G4]`</pre>
+<h3 id="e0111">E0111</h3>
+<p>A note inside a chord has a length of its own.</p>
+<pre class="plain" tabindex="0">melody: [C4/4 E4]/4 D E F</pre>
+<pre class="plain" tabindex="0">E0111: Error 1:10 `C4/4` has a length, but a chord has one length, after the `]`
+help: write the length once, after the `]`, such as `[C4 E4]/4`</pre>
+<h3 id="e0112">E0112</h3>
+<p>A chord has nothing between its brackets.</p>
+<pre class="plain" tabindex="0">melody: []/1</pre>
+<pre class="plain" tabindex="0">E0112: Error 1:9 a chord needs at least one note
+help: write the notes between the brackets, such as `[C4 E4 G4]`</pre>
+<h3 id="e0113">E0113</h3>
+<p>A word in a named chord is not a quality or an alteration zhiyin knows.</p>
+<pre class="plain" tabindex="0">melody: [C4 7b9]/1</pre>
+<pre class="plain" tabindex="0">E0113: Error 1:13 `7b9` is not a chord quality
+help: write the alteration as its own word: `7 b9`</pre>
+<h3 id="e0114">E0114</h3>
+<p>A chord has a name and also lists notes.</p>
+<pre class="plain" tabindex="0">melody: [C4 maj7 D5]/1</pre>
+<pre class="plain" tabindex="0">E0114: Error 1:18 a named chord cannot also list notes
+help: write every note, such as `[C4 E4 G4 B4 D5]`, or name them all, such as `[C4 maj9]`</pre>
+<h3 id="e0115">E0115</h3>
+<p>The bass of a named chord is missing, is not one of its notes, or has an octave, a length or a tie.</p>
+<pre class="plain" tabindex="0">melody: [C4 maj bass D]/1</pre>
+<pre class="plain" tabindex="0">E0115: Error 1:22 `D` is not a note of this chord
+help: the bass is one of the chord's notes: C, E or G</pre>
+<h3 id="e0116">E0116</h3>
+<p><code>!sym</code> or <code>!nosym</code> is not right after a named chord and its length, or is there twice.</p>
+<pre class="plain" tabindex="0">melody: [C4 E4 G4]/1 !nosym</pre>
+<pre class="plain" tabindex="0">E0116: Error 1:22 `!nosym` marks a named chord, and nothing before it is one
+help: write the chord with a name, such as `[C4 maj]/1 !nosym`, or remove the mark</pre>
+<h3 id="e0117">E0117</h3>
+<p><code>chord-symbols</code> has a value other than <code>on</code> or <code>off</code>.</p>
+<pre class="plain" tabindex="0">chord-symbols maybe
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0117: Error 1:15 `chord-symbols` is `on` or `off`
+help: write `chord-symbols on`</pre>
+<h3 id="e0118">E0118</h3>
+<p>A <code>let</code> is in the wrong place, is not a chord in brackets, or takes a name that is reserved.</p>
+<pre class="plain" tabindex="0">let x = C4
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0118: Error 1:9 a `let` names one chord, written in brackets
+help: write `let x = [C4 E4 G4]`</pre>
+<h3 id="e0119">E0119</h3>
+<p><code>ornaments</code> has a value other than <code>baroque</code> or <code>modern</code>, or <code>style</code> another than <code>romantic</code>, or more than one.</p>
+<pre class="plain" tabindex="0">ornaments classical
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0119: Error 1:11 `classical` is not an ornaments style
+help: `ornaments baroque` or `ornaments modern`</pre>
+<p>For <code>style</code> it says `<code> </code>classical<code> is not a style </code><code>, with the help "the one style so far is </code>style romantic<code>", and for a second word "</code>style` takes one word".</p>
+<h3 id="e0120">E0120</h3>
+<p>A mark has a space before it, or a word after <code>!</code> is not a mark.</p>
+<pre class="plain" tabindex="0">melody: C4/1 '</pre>
+<pre class="plain" tabindex="0">E0120: Error 1:14 `'` goes right after its note, with no space
+help: `C4/1'`</pre>
+<h3 id="e0121">E0121</h3>
+<p><code>final-rit</code> has no value, or one other than <code>on</code> or <code>off</code>.</p>
+<pre class="plain" tabindex="0">final-rit
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0121: Error 1:1 `final-rit` is `on` or `off`
+help: `final-rit on` slows down at the end of the piece</pre>
+<h2 id="how-things-are-written">How things are written</h2>
+<h3 id="e0201">E0201</h3>
+<p>A header line, such as <code>tempo</code>, comes after the music.</p>
+<pre class="plain" tabindex="0">melody: C4/1
+tempo 90</pre>
+<pre class="plain" tabindex="0">E0201: Error 2:1 header lines come before the music
+help: move this line above the first staff line</pre>
+<h3 id="e0202">E0202</h3>
+<p>A header line is not complete, or is written wrongly.</p>
+<pre class="plain" tabindex="0">part vc
+vc: C3/1</pre>
+<pre class="plain" tabindex="0">E0202: Error 1:1 `part` needs a name and an instrument
+help: such as `part vc cello`</pre>
+<h3 id="e0203">E0203</h3>
+<p>A header line is there twice.</p>
+<pre class="plain" tabindex="0">tempo 90
+tempo 100
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0203: Error 2:1 the tempo is already set
+help: to change it later, write it in a bar: `tempo 100 C4/4`</pre>
+<h3 id="e0204">E0204</h3>
+<p>The time signature is not one zhiyin can count.</p>
+<pre class="plain" tabindex="0">time 3/5
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0204: Error 1:6 `3/5` is not a time signature
+help: write 1 to 64 beats of 1, 2, 4, 8, 16, 32 or 64</pre>
+<h3 id="e0205">E0205</h3>
+<p>The tempo is too slow or too fast.</p>
+<pre class="plain" tabindex="0">tempo 3
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0205: Error 1:7 tempo 3 is out of range
+help: write 4 to 999 quarter notes per minute</pre>
+<h3 id="e0206">E0206</h3>
+<p>A word in the music is not a note, and no <code>let</code> defines it.</p>
+<pre class="plain" tabindex="0">melody: dom/2</pre>
+<pre class="plain" tabindex="0">E0206: Error 1:9 `dom` is not a note or a name made with `let`
+help: write a note, such as `D4/2`, or define `dom` with `let` first</pre>
+<h3 id="e0207">E0207</h3>
+<p>A line starts with something that cannot start a line, or a <code>}</code> closes nothing.</p>
+<pre class="plain" tabindex="0">C4/4 D E F</pre>
+<pre class="plain" tabindex="0">E0207: Error 1:1 a line starts with a header item, `block` or a staff name
+help: such as `melody: C4/4 D E F`</pre>
+<h3 id="e0209">E0209</h3>
+<p>A block is written wrongly: its bars, its braces, or a line inside it.</p>
+<pre class="plain" tabindex="0">block 1 {
+  C4/1
+}</pre>
+<pre class="plain" tabindex="0">E0209: Error 2:3 inside a block, each line is a staff line
+help: such as `melody: C4/1`</pre>
+<h3 id="e0210">E0210</h3>
+<p>A key is written wrongly: it needs a tonic, a capital letter with at most one sign, and <code>major</code> or <code>minor</code>.</p>
+<pre class="plain" tabindex="0">key G
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0210: Error 1:1 `key` needs a tonic and a mode
+help: such as `key G major` or `key E minor`</pre>
+<h3 id="e0211">E0211</h3>
+<p>A key scope is written wrongly: its braces, or something other than blocks and <code>let</code> lines inside it.</p>
+<pre class="plain" tabindex="0">key G major {
+  melody: C4/1
+}</pre>
+<pre class="plain" tabindex="0">E0211: Error 2:3 inside a key scope, write blocks
+help: put the line in a block, such as `block 1 {`</pre>
+<h3 id="e0212">E0212</h3>
+<p>Grace notes are written wrongly: the word, or its braces.</p>
+<pre class="plain" tabindex="0">melody: grace C4/1</pre>
+<pre class="plain" tabindex="0">E0212: Error 1:9 `grace` is not a word of zhiyin
+help: write `acciaccatura { … }` for a short grace note or `appoggiatura { … }` for a long one</pre>
+<h3 id="e0213">E0213</h3>
+<p>The braces of grace notes are empty, or hold something other than notes.</p>
+<pre class="plain" tabindex="0">melody: acciaccatura { } C4/1</pre>
+<pre class="plain" tabindex="0">E0213: Error 1:9 `acciaccatura { }` needs at least one note</pre>
+<h3 id="e0214">E0214</h3>
+<p>A grace note has a length it cannot have.</p>
+<pre class="plain" tabindex="0">melody: acciaccatura { D4/4 } C4/1</pre>
+<pre class="plain" tabindex="0">E0214: Error 1:26 `/4` is not a grace note length
+help: use `/8`, `/16` or `/32`</pre>
+<h3 id="e0215">E0215</h3>
+<p>Too many grace notes: an appoggiatura has one, an acciaccatura at most eight.</p>
+<pre class="plain" tabindex="0">melody: appoggiatura { D4 E4 } C4/1</pre>
+<pre class="plain" tabindex="0">E0215: Error 1:27 an appoggiatura is one note</pre>
+<h3 id="e0216">E0216</h3>
+<p>A mark is on something that cannot have it, is in the wrong place on its note, or clashes with another mark there.</p>
+<pre class="plain" tabindex="0">melody: r/1!tr</pre>
+<pre class="plain" tabindex="0">E0216: Error 1:12 a rest cannot have an ornament</pre>
+<h3 id="e0217">E0217</h3>
+<p>A finger is not <code>^1</code> to <code>^5</code>, or is in a place that takes none.</p>
+<pre class="plain" tabindex="0">melody: C4/1^6</pre>
+<pre class="plain" tabindex="0">E0217: Error 1:13 `^6` is not a finger
+help: the piano uses `^1` (thumb) to `^5`</pre>
+<h3 id="e0218">E0218</h3>
+<p>A slur is not closed, not opened, inside another slur, on a single note, or starts or ends where it cannot.</p>
+<pre class="plain" tabindex="0">melody: (C4/1)</pre>
+<pre class="plain" tabindex="0">E0218: Error 1:9 a slur needs two notes or more</pre>
+<h3 id="e0219">E0219</h3>
+<p>A dynamic, or <code>a-tempo</code>, is in a place where it cannot be.</p>
+<pre class="plain" tabindex="0">melody: C4/1 p</pre>
+<pre class="plain" tabindex="0">E0219: Error 1:14 `p` has no note after it in this bar
+help: a dynamic goes before the note it starts on: `p C4/1`</pre>
+<h3 id="e0220">E0220</h3>
+<p><code>cresc</code>, <code>dim</code>, <code>rit</code> or <code>accel</code> is written wrongly: its braces, or where they stand.</p>
+<pre class="plain" tabindex="0">melody: rit C5/1</pre>
+<pre class="plain" tabindex="0">E0220: Error 1:9 `rit` needs braces around its notes
+help: such as `rit { C5/4 D E F }`</pre>
+<h3 id="e0221">E0221</h3>
+<p>A <code>tempo</code> inside a bar is written wrongly, or is in a place where it cannot be.</p>
+<pre class="plain" tabindex="0">melody: C4/2 tempo D4/2</pre>
+<pre class="plain" tabindex="0">E0221: Error 1:14 `tempo` needs a number
+help: such as `tempo 60` or `tempo 4=60`</pre>
+<h3 id="e0222">E0222</h3>
+<p>A <code>triplet { }</code> or a <code>tuplet 5:4 { }</code> is written wrongly, or is in a place where it cannot be.</p>
+<pre class="plain" tabindex="0">melody: triplet C5/8 D E F/4 G/2</pre>
+<pre class="plain" tabindex="0">E0222: Error 1:9 `triplet` needs braces around its notes
+help: such as `triplet { C5/8 D E }`</pre>
+<h3 id="e0223">E0223</h3>
+<p>A <code>run 3/8 { }</code> is written wrongly, or its notes cannot be printed: they share the length of the run, so they have none of their own.</p>
+<pre class="plain" tabindex="0">melody: run 1/2 { C5/8 D E } C/2</pre>
+<pre class="plain" tabindex="0">E0223: Error 1:19 a note in a run has no length of its own
+help: `run 1/2` is the length of all its notes together</pre>
+<h3 id="e0224">E0224</h3>
+<p><code>ped</code> or <code>*</code>, the pedal, is written wrongly or stands in the wrong place.</p>
+<pre class="plain" tabindex="0">part pno piano
+pno.rh: r/1
+pno.lh: ped C3/4 E G* C4</pre>
+<pre class="plain" tabindex="0">E0224: Error 3:20 `*` is a word of its own
+help: write a space on each side of it, such as `ped C3/4 E G *`</pre>
+<h3 id="e0225">E0225</h3>
+<p><code>small { }</code>, notes printed at the size of grace notes, is written wrongly or stands in the wrong place.</p>
+<pre class="plain" tabindex="0">melody: C5/2 small D/8 E F G</pre>
+<pre class="plain" tabindex="0">E0225: Error 1:14 `small` needs braces around its notes
+help: such as `small { C5/8 D E F }`</pre>
+<h3 id="e0226">E0226</h3>
+<p><code>8va { }</code> or <code>8vb { }</code>, notes printed an octave away, is written wrongly or stands in the wrong place.</p>
+<pre class="plain" tabindex="0">melody: C6/2 8va { D7 E7</pre>
+<pre class="plain" tabindex="0">E0226: Error 1:18 this `{` is not closed on its line</pre>
+<h3 id="e0227">E0227</h3>
+<p>A clef is written wrongly or stands in the wrong place.</p>
+<pre class="plain" tabindex="0">melody: clef tenor C4/1</pre>
+<pre class="plain" tabindex="0">E0227: Error 1:9 `tenor` is not a clef of zhiyin
+help: write `clef treble` or `clef bass`</pre>
+<h3 id="e0228">E0228</h3>
+<p><code>trill-end { }</code>, the small notes that end a trill, is written wrongly or has no trill before it.</p>
+<pre class="plain" tabindex="0">melody: F5/2 trill-end { E5 F } G/2</pre>
+<pre class="plain" tabindex="0">E0228: Error 1:14 there is no trill before this `trill-end`
+help: such as `F5/2!tr trill-end { E5 F }`</pre>
+<h3 id="e0229">E0229</h3>
+<p>The brackets after an ornament, which name the notes it goes to, are written wrongly or name a note that is not next to it.</p>
+<pre class="plain" tabindex="0">melody: C5/2!prall[Eb] D/2</pre>
+<pre class="plain" tabindex="0">E0229: Error 1:20 the note above C5 is a D, not `Eb`
+help: such as `!prall[D]`</pre>
+<h2 id="names-and-structure">Names and structure</h2>
+<h3 id="e0301">E0301</h3>
+<p>The first note or rest of a staff line has nothing to carry on from, so it needs its octave and its length.</p>
+<pre class="plain" tabindex="0">melody: C4 D E F</pre>
+<pre class="plain" tabindex="0">E0301: Error 1:9 the first note of a staff line needs a length
+help: write the length after the octave, such as `C4/4`</pre>
+<h3 id="e0303">E0303</h3>
+<p>The bars do not match: the lines have different numbers of bars, or the bar numbers of the block are wrong.</p>
+<pre class="plain" tabindex="0">block 1..3 {
+  melody: C4/1
+}</pre>
+<pre class="plain" tabindex="0">E0303: Error 1:7 block 1..3 has 3 bars; melody has 1
+help: write `block 1` to match melody, or give melody 3 bars</pre>
+<h3 id="e0304">E0304</h3>
+<p>The blocks leave out a bar, or go back over one.</p>
+<pre class="plain" tabindex="0">block 2 {
+  melody: C4/1
+}</pre>
+<pre class="plain" tabindex="0">E0304: Error 1:7 this block starts at bar 2; the piece starts at bar 1
+help: start this block at bar 1</pre>
+<h3 id="e0305">E0305</h3>
+<p>A part has an instrument zhiyin does not know.</p>
+<pre class="plain" tabindex="0">part vc tuba
+vc: C3/1</pre>
+<pre class="plain" tabindex="0">E0305: Error 1:9 `tuba` is not an instrument zhiyin knows
+help: use violin, flute, cello, guitar or piano</pre>
+<h3 id="e0306">E0306</h3>
+<p>Two parts have the same name.</p>
+<pre class="plain" tabindex="0">part vc cello
+part vc cello
+vc: C3/1</pre>
+<pre class="plain" tabindex="0">E0306: Error 2:6 part `vc` is already declared
+help: give the part another name</pre>
+<h3 id="e0307">E0307</h3>
+<p>A line names a staff that no <code>part</code> line declares.</p>
+<pre class="plain" tabindex="0">cello: C3/4 D E F</pre>
+<pre class="plain" tabindex="0">E0307: Error 1:1 there is no staff `cello`
+help: with no `part` line, the piece has one staff, `melody`</pre>
+<h3 id="e0308">E0308</h3>
+<p>A line names a hand of an instrument that has one staff, or a voice with one number too many (<code>melody.1.2</code>).</p>
+<pre class="plain" tabindex="0">part vc cello
+vc.lh: C3/1</pre>
+<pre class="plain" tabindex="0">E0308: Error 2:1 cello has one staff, so there is no `vc.lh`
+help: write `vc:`</pre>
+<h3 id="e0309">E0309</h3>
+<p>A block has no staff line in it.</p>
+<pre class="plain" tabindex="0">block 1 {
+}</pre>
+<pre class="plain" tabindex="0">E0309: Error 1:1 block 1 has no lines
+help: give the block a line, such as `melody: R`</pre>
+<h3 id="e0310">E0310</h3>
+<p>A staff has two lines in one block.</p>
+<pre class="plain" tabindex="0">melody: C4/1
+melody: D4/1</pre>
+<pre class="plain" tabindex="0">E0310: Error 2:1 melody already has a line in this block
+help: write the staff once and put all its bars on one line, separated by `|`</pre>
+<h3 id="e0311">E0311</h3>
+<p>A piece mixes blocks with staff lines outside them.</p>
+<pre class="plain" tabindex="0">melody: C4/1
+block 2 {
+  melody: D4/1
+}</pre>
+<pre class="plain" tabindex="0">E0311: Error 2:1 a piece uses blocks or top-level staff lines, not both
+help: put the first staff line in a block too</pre>
+<h3 id="e0312">E0312</h3>
+<p>A key scope is inside another.</p>
+<pre class="plain" tabindex="0">key G major {
+  key D major {
+    block 1 {
+      melody: C4/1
+    }
+  }
+}</pre>
+<pre class="plain" tabindex="0">E0312: Error 2:3 key scopes do not nest
+help: close the outer scope first</pre>
+<h3 id="e0313">E0313</h3>
+<p>A tie has no note after it to join.</p>
+<pre class="plain" tabindex="0">melody: C4/2~ r/2</pre>
+<pre class="plain" tabindex="0">E0313: Error 1:13 the tie after `C4/2` has no note to join
+help: remove the `~`, or write the note it joins</pre>
+<h3 id="e0314">E0314</h3>
+<p>A line of the piano does not say which hand it is for.</p>
+<pre class="plain" tabindex="0">part pno piano
+pno: C4/1</pre>
+<pre class="plain" tabindex="0">E0314: Error 2:1 `pno` is a piano with two staves, so its line names one of them
+help: write `pno.rh:` for the right hand or `pno.lh:` for the left</pre>
+<h3 id="e0315">E0315</h3>
+<p>A line names a staff that its instrument does not have.</p>
+<pre class="plain" tabindex="0">part pno piano
+pno.rh: C4/1
+pno.ll: C3/1</pre>
+<pre class="plain" tabindex="0">E0315: Error 3:1 `pno.ll` is not a staff of the piano
+help: use `pno.rh` or `pno.lh`</pre>
+<h3 id="e0316">E0316</h3>
+<p>Two <code>let</code> lines define the same name.</p>
+<pre class="plain" tabindex="0">let tri = [C4 E4 G4]
+let tri = [D4 F4 A4]
+melody: tri/1</pre>
+<pre class="plain" tabindex="0">E0316: Error 2:5 `tri` is already defined
+help: choose another name; line 1 defines `tri`</pre>
+<h3 id="e0317">E0317</h3>
+<p><code>q</code> has no chord before it on its line.</p>
+<pre class="plain" tabindex="0">melody: q/1</pre>
+<pre class="plain" tabindex="0">E0317: Error 1:9 `q` repeats the chord before it, and there is none
+help: write the chord first, such as `[C4 E4 G4]/1`</pre>
+<h3 id="e0319">E0319</h3>
+<p>A name is used outside the key scope that defines it.</p>
+<pre class="plain" tabindex="0">key G major {
+  let dom = [D4 F A C5]
+  block 1 {
+    melody: dom/1
+  }
+}
+key C major {
+  block 2 {
+    melody: dom/1
+  }
+}</pre>
+<pre class="plain" tabindex="0">E0319: Error 9:13 `dom` is defined in `key G major`, not here
+help: define it inside `key C major`, or outside any key with every accidental written</pre>
+<h3 id="e0320">E0320</h3>
+<p>Grace notes have no note after them in their bar.</p>
+<pre class="plain" tabindex="0">melody: acciaccatura { D4 } r/1</pre>
+<pre class="plain" tabindex="0">E0320: Error 1:9 grace notes need a note after them in the bar
+help: a rest cannot have grace notes</pre>
+<h3 id="e0321">E0321</h3>
+<p>A tie passes over grace notes.</p>
+<pre class="plain" tabindex="0">melody: C4/2~ acciaccatura { D4 } C4/2</pre>
+<pre class="plain" tabindex="0">E0321: Error 1:13 a tie cannot pass over grace notes
+help: put the grace notes before the first note of the tie, or remove the `~`</pre>
+<h3 id="e0322">E0322</h3>
+<p>The note after an appoggiatura is too short to give it time.</p>
+<pre class="plain" tabindex="0">time 1/64
+melody: appoggiatura { D5 } C5/64</pre>
+<pre class="plain" tabindex="0">E0322: Error 2:9 a 64th note is too short to lean on</pre>
+<h3 id="e0323">E0323</h3>
+<p>A part has the name of a dynamic, or <code>a-tempo</code>.</p>
+<pre class="plain" tabindex="0">part mf flute
+mf: C4/1</pre>
+<pre class="plain" tabindex="0">E0323: Error 1:6 `mf` is a dynamic, so it cannot name a part
+help: choose another name, such as `fl`</pre>
+<h3 id="e0324">E0324</h3>
+<p>A mark that belongs to the start of a sound is on a note that a tie holds.</p>
+<pre class="plain" tabindex="0">melody: C4/2~ C4/2!tr</pre>
+<pre class="plain" tabindex="0">E0324: Error 1:19 this note is held by a tie, so it cannot start an ornament
+help: write it on the first note of the tie</pre>
+<h3 id="e0325">E0325</h3>
+<p>A finger is written for an instrument other than the piano.</p>
+<pre class="plain" tabindex="0">part vn violin
+vn: C4/1^3</pre>
+<pre class="plain" tabindex="0">E0325: Error 2:9 fingering for the violin comes in a later version
+help: `^` works for the piano</pre>
+<h3 id="e0326">E0326</h3>
+<p>A mark that belongs to the end of a sound is on a note that is tied on.</p>
+<pre class="plain" tabindex="0">melody: C4/2'~ C4/2</pre>
+<pre class="plain" tabindex="0">E0326: Error 1:13 this note is tied on, so it cannot be staccato
+help: write `'` on the last note of the tie</pre>
+<h3 id="e0327">E0327</h3>
+<p>Two staves change the tempo at the same time.</p>
+<pre class="plain" tabindex="0">part pno piano
+pno.rh: C5/2 tempo 60 D
+pno.lh: C3/2 tempo 60 D</pre>
+<pre class="plain" tabindex="0">E0327: Error 3:14 `pno.rh` already changes the tempo here
+help: the tempo is for everyone, so write it once</pre>
+<h3 id="e0328">E0328</h3>
+<p>A staff has a numbered line for a voice without the other one, both ways of writing it in one block, or a third voice.</p>
+<pre class="plain" tabindex="0">melody.1: G5/2 F</pre>
+<pre class="plain" tabindex="0">E0328: Error 1:1 `melody.1` needs a line for the other voice, `melody.2`
+help: write both, or `melody:` where there is one voice</pre>
+<h3 id="e0329">E0329</h3>
+<p>A hidden rest is on a line that has no other voice beside it.</p>
+<pre class="plain" tabindex="0">melody: C5/4 _ E/2</pre>
+<pre class="plain" tabindex="0">E0329: Error 1:14 `_` is for a staff with two voices
+help: write `r` for a rest the score draws</pre>
+<h3 id="e0330">E0330</h3>
+<p>Only a piano has the pedal that <code>ped</code> presses.</p>
+<pre class="plain" tabindex="0">melody: ped C4/2 E *</pre>
+<pre class="plain" tabindex="0">E0330: Error 1:9 `ped` is for a piano
+help: declare one, `part pno piano`, and write its lines `pno.rh:` and `pno.lh:`</pre>
+<h3 id="e0331">E0331</h3>
+<p>A <code>*</code> has no pedal to lift, or both hands write the same sign at one moment.</p>
+<pre class="plain" tabindex="0">part pno piano
+pno.rh: r/1
+pno.lh: C3/4 E * G C4</pre>
+<pre class="plain" tabindex="0">E0331: Error 3:16 the pedal is up here, so `*` has nothing to lift
+help: `ped` before an earlier note presses it</pre>
+<h3 id="e0332">E0332</h3>
+<p>An <code>8va</code> or <code>8vb</code> is on a staff with two voices.</p>
+<pre class="plain" tabindex="0">melody.1: 8va { G6/1 }
+melody.2: C5/1</pre>
+<pre class="plain" tabindex="0">E0332: Error 1:11 `8va` is for a staff with one voice
+help: write this block with one line, `melody:`, or leave it out</pre>
+<h3 id="e0333">E0333</h3>
+<p>A guitar's clef does not change.</p>
+<pre class="plain" tabindex="0">part gt guitar
+gt: clef bass C3/1</pre>
+<pre class="plain" tabindex="0">E0333: Error 2:5 a guitar has one clef, so it cannot change
+help: leave it out</pre>
+<h2 id="bars">Bars</h2>
+<h3 id="e0401">E0401</h3>
+<p>A bar is too short.</p>
+<pre class="plain" tabindex="0">melody: C4/4 D E</pre>
+<pre class="plain" tabindex="0">E0401: Error 1:9 bar 1 of melody lasts 3/4; 4/4 needs 1/4 more
+help: add a quarter note of silence, such as `r/4`</pre>
+<h3 id="e0402">E0402</h3>
+<p>A bar is too long, and the note that crosses the barline cannot be split for you.</p>
+<pre class="plain" tabindex="0">melody: C4/2. D/2</pre>
+<pre class="plain" tabindex="0">E0402: Error 1:15 bar 1 of melody lasts 5/4; 4/4 is 1/4 shorter
+help: shorten the bar by a quarter note, or end it earlier with `|`</pre>
+<h3 id="e0403">E0403</h3>
+<p>A bar has nothing in it.</p>
+<pre class="plain" tabindex="0">melody: C4/1 | | D4/1</pre>
+<pre class="plain" tabindex="0">E0403: Error 1:16 bar 2 of melody is empty
+help: write `R` for a bar of silence</pre>
+<h3 id="e0404">E0404</h3>
+<p><code>R</code> shares its bar with something else.</p>
+<pre class="plain" tabindex="0">melody: C4/4 R D E</pre>
+<pre class="plain" tabindex="0">E0404: Error 1:14 `R` must be alone in its bar
+help: give it a bar of its own with `|`, or write a rest of one length, such as `r/4`</pre>
+<h3 id="e0405">E0405</h3>
+<p>The notes of a tuplet do not add up: a triplet is three notes of one length, or as long as three.</p>
+<pre class="plain" tabindex="0">melody: triplet { C5/8 D } E/4 F/2</pre>
+<pre class="plain" tabindex="0">E0405: Error 1:26 this triplet needs an eighth note more
+help: add a note, or a rest such as `r/8`</pre>
+<h3 id="e0406">E0406</h3>
+<p>Both voices of a staff have a hidden rest at the same moment, so nothing would be printed there.</p>
+<pre class="plain" tabindex="0">melody.1: _/2 G5
+melody.2: _/4 D5 E/2</pre>
+<pre class="plain" tabindex="0">E0406: Error 2:11 both voices of `melody` have `_` here, so bar 1 has a hole in it
+help: write a rest the score draws, such as `r/4`, in one of them</pre>
+<h3 id="e0407">E0407</h3>
+<p>In a free bar, a line that is shorter than the bar ends with a tie, which cannot reach the next bar.</p>
+<pre class="plain" tabindex="0">block 1..2 free {
+  melody.1: C5/4 D E F G | C5/1
+  melody.2: G4/2~ | G4/4 A
+}</pre>
+<pre class="plain" tabindex="0">E0407: Error 3:17 `melody.2` ends before free bar 1 does, so this tie does not reach the barline
+help: leave the `~` out: the note sounds until the barline anyway; or write it longer</pre>
+<h3 id="e0408">E0408</h3>
+<p>A repeat sign has no partner: a <code>|:</code> with no <code>:|</code> after it or with another <code>|:</code> before that, a second <code>:|</code> with no <code>|:</code> since the first, or a sign with no bar beside it. The first <code>:|</code> needs none: it goes back to the beginning.</p>
+<pre class="plain" tabindex="0">melody: |: C5/1 | D</pre>
+<pre class="plain" tabindex="0">E0408: Error 1:9 this repeated section is never closed
+help: write `:|` after its last bar</pre>
+<h3 id="e0409">E0409</h3>
+<p>Two lines of a block write repeat signs or endings at different places. One line may write them for all.</p>
+<pre class="plain" tabindex="0">part pno piano
+pno.rh: C5/1 | D :| E
+pno.lh: C3/1 :| D | E</pre>
+<pre class="plain" tabindex="0">E0409: Error 3:14 pno.lh has `:|` after bar 1, but pno.rh does not
+help: write the repeat signs on one line, or at the same places on both</pre>
+<h3 id="e0410">E0410</h3>
+<p>A hairpin, a slur, <code>rit</code>, <code>accel</code>, <code>small</code>, <code>8va</code> or <code>8vb</code> goes over a repeat sign, or into or out of an ending; or the pedal is still down where the endings start.</p>
+<pre class="plain" tabindex="0">melody: |: C5/2 cresc { D :| E } F</pre>
+<pre class="plain" tabindex="0">E0410: Error 1:17 this `cresc` goes over the repeat sign after bar 1
+help: end it before the sign, and start another behind it</pre>
+<h3 id="e0411">E0411</h3>
+<p>An ending is not written as <code>ending 1 { … :| } ending 2 { … }</code>. It has a number, braces, and whole bars; the endings follow each other from 1, there are two or more, and each but the last closes with <code>:|</code>. The section has a bar before the first one, and no other repeat sign stands inside an ending.</p>
+<pre class="plain" tabindex="0">melody: |: C5/1 | ending 1 { D/1 } ending 2 { E/1 }</pre>
+<pre class="plain" tabindex="0">E0411: Error 1:19 `ending 1` does not go back
+help: every ending but the last closes with `:|`, before its `}`</pre>
+<h2 id="pitches">Pitches</h2>
+<h3 id="e0501">E0501</h3>
+<p>A note, or one that an ornament plays, is higher than the highest one MIDI has.</p>
+<pre class="plain" tabindex="0">melody: A9/1</pre>
+<pre class="plain" tabindex="0">E0501: Error 1:9 A9 is above the highest MIDI note, G9
+help: write a lower octave, such as `A8`</pre>
+<h3 id="e0502">E0502</h3>
+<p>A key would need more than seven sharps or flats.</p>
+<pre class="plain" tabindex="0">key G# major
+melody: C4/1</pre>
+<pre class="plain" tabindex="0">E0502: Error 1:5 G# major would need 8 sharps; a key signature has at most 7
+help: Ab major sounds the same and needs 4 flats</pre>
+<h3 id="e0503">E0503</h3>
+<p>A tie joins two notes that are not the same. One before a <code>:|</code> also goes into the bar the music goes back to.</p>
+<pre class="plain" tabindex="0">melody: C4/2~ D/2</pre>
+<pre class="plain" tabindex="0">E0503: Error 1:15 `D4` is not the same pitch as the `C4` it is tied to
+help: tie notes of one pitch, or remove the `~` to play two notes</pre>
+<h3 id="e0504">E0504</h3>
+<p>A chord has two notes on one line or space, one note twice, or two names for one key.</p>
+<pre class="plain" tabindex="0">melody: [F#4 F=4]/1</pre>
+<pre class="plain" tabindex="0">E0504: Error 1:14 `F=4` is on the same line or space as the `F#4` in this chord
+help: a chord holds one note on each line or space; remove one</pre>
+<h3 id="e0505">E0505</h3>
+<p>A chord name or an ornament would play a note below the lowest one.</p>
+<pre class="plain" tabindex="0">melody: C0/1!mordent</pre>
+<pre class="plain" tabindex="0">E0505: Error 1:13 the lower note of `!mordent` is below C0, the lowest pitch</pre>
+<h3 id="e0506">E0506</h3>
+<p>An ornament would play a note that its chord already holds.</p>
+<pre class="plain" tabindex="0">melody: [E4 F4]/1!mordent</pre>
+<pre class="plain" tabindex="0">E0506: Error 1:18 `!mordent` needs E4, which the chord already holds</pre>
+<h2 id="hints">Hints</h2>
+<h3 id="h0101">H0101</h3>
+<p>An ornament with a space before its brackets: they are then a chord of their own.</p>
+<pre class="plain" tabindex="0">melody: C5/2!turn [Db B=]</pre>
+<pre class="plain" tabindex="0">H0101: Hint 1:19 this is a chord, not the signs of the `!turn`
+help: for the signs, take out the space: `!turn[Db B=]`</pre>
+<h3 id="h0203">H0203</h3>
+<p>A tempo has a word but no number, and plays at the usual speed for that word.</p>
+<pre class="plain" tabindex="0">tempo "Andante"
+melody: C5/1</pre>
+<pre class="plain" tabindex="0">H0203: Hint 1:7 `Andante` has no number, so it plays at 92 quarter notes a minute
+help: `tempo 4=92 "Andante"`</pre>
+<h3 id="h0301">H0301</h3>
+<p>The carried octave makes a large leap where a small step may be meant.</p>
+<pre class="plain" tabindex="0">melody: B4/2 C</pre>
+<pre class="plain" tabindex="0">H0301: Hint 1:14 the carried octave makes C4, a seventh below B4
+help: write C5 for the step up</pre>
+<h3 id="h0302">H0302</h3>
+<p>A block has no line for one of the staves, which then rests.</p>
+<pre class="plain" tabindex="0">part pno piano
+block 1 {
+  pno.lh: C3/1
+}</pre>
+<pre class="plain" tabindex="0">H0302: Hint 2:1 block 1 has no line for pno.rh, so pno.rh rests
+help: write `pno.rh: R` to rest on purpose</pre>
+<h3 id="h0401">H0401</h3>
+<p>The last note of a bar runs past the barline, and is split and tied for you.</p>
+<pre class="plain" tabindex="0">melody: C4/4. D/1 | E/2 F/8</pre>
+<pre class="plain" tabindex="0">H0401: Hint 1:15 `D/1` runs past the end of bar 1, so it is split and tied into bar 2
+help: write the tie yourself, such as `D/2~ D/8~ | D/4.`</pre>
+<h2 id="not-from-a-text">Not from a text</h2>
+<h3 id="e0000">E0000</h3>
+<p>The compiler contradicts itself: the message starts with <code>internal error:</code>. No text should cause it, so there is no example. Please report it with the text that did.</p>
+<h3 id="e0001">E0001</h3>
+<p>A Core IR document, given to the compiler in place of a text, is not a valid one. Only zhiyin's own tests do that.</p>
+</article><nav class="onward" aria-label="Pages"><a rel="prev" href="zy.html"><small>Previous</small>The zy command</a><a rel="next" href="grammar.html"><small>Next</small>Grammar</a></nav><p class="ver">Written for zhiyin 0.12.1. Every example here was compiled by it.</p></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#letters-and-words">Letters and words</a></li><li><a href="#how-things-are-written">How things are written</a></li><li><a href="#names-and-structure">Names and structure</a></li><li><a href="#bars">Bars</a></li><li><a href="#pitches">Pitches</a></li><li><a href="#hints">Hints</a></li><li><a href="#not-from-a-text">Not from a text</a></li></ul></nav>
+</div>
+<footer><div class="in"><span>zhiyin-lang.org</span><a href="/docs/">Docs</a><a href="/#learn">Learn</a><a href="/why.html">Why zhiyin</a><a href="/#try">Try it</a><a href="/#language">Language</a><a href="/#name">The name</a><a href="/licenses.html">Credits</a></div></footer>
+</body>
+</html>
