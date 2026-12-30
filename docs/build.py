@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the docs (site/docs/) and the Why page (site/why.html) from docs/pages/*.md and docs/why.md.
+"""Builds the docs (site/docs/) and the thesis (site/thesis.html) from docs/pages/*.md and docs/thesis.md.
 
   python3 docs/build.py [--zy path/to/zy] [--spec path/to/zhiyin/spec]
 
@@ -427,7 +427,7 @@ def main():
         if not drafts:
             sys.exit(f"no drafts in docs/next/{ARGS.next}")
         sources = {f: t for f, t in sources.items() if f.name not in drafts} | {f: f.read_text() for f in drafts.values()}
-    why = (ROOT / "docs" / "why.md").read_text()
+    thesis = (ROOT / "docs" / "thesis.md").read_text()
     errors = (pathlib.Path(ARGS.spec) / "errors.md").read_text()
     # The spec must be that of the same version: `zy` has to report each code for its own example.
     pairs = re.findall(r"^### ([EWH]\d{4})\n(?:(?!^### ).)*?^```zy\n(.*?)\n```$", errors, re.M | re.S)
@@ -439,7 +439,7 @@ def main():
     errors = "# Every error, explained\n" + (ROOT / "docs" / "errors-intro.md").read_text() + errors[errors.index("\n## "):].replace("```zy\n", "```text\n")
     sources[pathlib.Path("62-errors.md")] = errors
     jobs = {(BAR, False), (PLAIN, False), (MARKED, False)}
-    for t in [*sources.values(), why]:
+    for t in [*sources.values(), thesis]:
         jobs |= set(examples(t))
     with cf.ThreadPoolExecutor(6) as pool:
         for job, r in zip(jobs, pool.map(lambda j: run(*j), jobs)):
@@ -495,9 +495,9 @@ def main():
         index += [[url(pages[i]) + (f"#{a}" if a else ""), re.sub("[`*]", "", title), h, re.sub(r"\s+", " ", w).strip()[:1500]] for a, h, w in words]
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
 
-    title, body, *_ = render(why)
-    page(SITE / "why.html", "Why zhiyin", "Why zhiyin exists: what you see is what you hear, the small things are the music, and people can learn and write it together.",
-         f'<main class="why"><div class="lead"><div class="in"><h1>{inline(title.replace(". ", ".|", 1)).replace("|", "<br>")}</h1></div></div><article class="in doc">{body}</article></main>', "/why.html")
+    title, body, *_ = render(thesis)
+    page(SITE / "thesis.html", "Thesis – zhiyin", "Why zhiyin exists: what you see is what you hear, the small things are the music, and people can learn and write it together.",
+         f'<main class="thesis"><div class="lead"><div class="in"><h1>{inline(title.replace(". ", ".|", 1)).replace("|", "<br>")}</h1></div></div><article class="in doc">{body}</article></main>', "/thesis.html")
     (OUT / "docs.css").write_text(base + header_css + footer_css + "\n" + colours + "\n" + (ROOT / "docs" / "docs.css").read_text())
     (OUT / "docs.js").write_text((ROOT / "docs" / "docs.js").read_text())
     for text, feature in sorted(SOON.items(), key=lambda x: x[1]):

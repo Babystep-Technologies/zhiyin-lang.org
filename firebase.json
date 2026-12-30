@@ -4,6 +4,7 @@
     "public": "site",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "redirects": [
+      {"source": "/why.html", "destination": "/thesis.html", "type": 301},
       {"source": "/install.sh", "destination": "https://github.com/Babystep-Technologies/zhiyin/releases/latest/download/zhiyin-installer.sh", "type": 302},
       {"source": "/install.ps1", "destination": "https://github.com/Babystep-Technologies/zhiyin/releases/latest/download/zhiyin-installer.ps1", "type": 302}
     ],
