@@ -525,28 +525,6 @@ help: write a rest the score draws, such as `r/4`, in one of them</pre>
 }</pre>
 <pre class="plain" tabindex="0">E0407: Error 3:17 `melody.2` ends before free bar 1 does, so this tie does not reach the barline
 help: leave the `~` out: the note sounds until the barline anyway; or write it longer</pre>
-<h3 id="e0408">E0408</h3>
-<p>A repeat sign has no partner: a <code>|:</code> with no <code>:|</code> after it or with another <code>|:</code> before that, a second <code>:|</code> with no <code>|:</code> since the first, or a sign with no bar beside it. The first <code>:|</code> needs none: it goes back to the beginning.</p>
-<pre class="plain" tabindex="0">melody: |: C5/1 | D</pre>
-<pre class="plain" tabindex="0">E0408: Error 1:9 this repeated section is never closed
-help: write `:|` after its last bar</pre>
-<h3 id="e0409">E0409</h3>
-<p>Two lines of a block write repeat signs or endings at different places. One line may write them for all.</p>
-<pre class="plain" tabindex="0">part pno piano
-pno.rh: C5/1 | D :| E
-pno.lh: C3/1 :| D | E</pre>
-<pre class="plain" tabindex="0">E0409: Error 3:14 pno.lh has `:|` after bar 1, but pno.rh does not
-help: write the repeat signs on one line, or at the same places on both</pre>
-<h3 id="e0410">E0410</h3>
-<p>A hairpin, a slur, <code>rit</code>, <code>accel</code>, <code>small</code>, <code>8va</code> or <code>8vb</code> goes over a repeat sign, or into or out of an ending; or the pedal is still down where the endings start.</p>
-<pre class="plain" tabindex="0">melody: |: C5/2 cresc { D :| E } F</pre>
-<pre class="plain" tabindex="0">E0410: Error 1:17 this `cresc` goes over the repeat sign after bar 1
-help: end it before the sign, and start another behind it</pre>
-<h3 id="e0411">E0411</h3>
-<p>An ending is not written as <code>ending 1 { … :| } ending 2 { … }</code>. It has a number, braces, and whole bars; the endings follow each other from 1, there are two or more, and each but the last closes with <code>:|</code>. The section has a bar before the first one, and no other repeat sign stands inside an ending.</p>
-<pre class="plain" tabindex="0">melody: |: C5/1 | ending 1 { D/1 } ending 2 { E/1 }</pre>
-<pre class="plain" tabindex="0">E0411: Error 1:19 `ending 1` does not go back
-help: every ending but the last closes with `:|`, before its `}`</pre>
 <h2 id="pitches">Pitches</h2>
 <h3 id="e0501">E0501</h3>
 <p>A note, or one that an ornament plays, is higher than the highest one MIDI has.</p>
@@ -560,7 +538,7 @@ melody: C4/1</pre>
 <pre class="plain" tabindex="0">E0502: Error 1:5 G# major would need 8 sharps; a key signature has at most 7
 help: Ab major sounds the same and needs 4 flats</pre>
 <h3 id="e0503">E0503</h3>
-<p>A tie joins two notes that are not the same. One before a <code>:|</code> also goes into the bar the music goes back to.</p>
+<p>A tie joins two notes that are not the same.</p>
 <pre class="plain" tabindex="0">melody: C4/2~ D/2</pre>
 <pre class="plain" tabindex="0">E0503: Error 1:15 `D4` is not the same pitch as the `C4` it is tied to
 help: tie notes of one pitch, or remove the `~` to play two notes</pre>

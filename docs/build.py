@@ -7,19 +7,30 @@ Every example is compiled by the real `zy`, drawn by `verovio` and played from t
 performance, and every mistake shows the compiler's own message, so the docs cannot disagree with
 the language. The build stops when an example no longer compiles. Commit what it writes.
 """
-import argparse, base64, concurrent.futures as cf, html, json, pathlib, re, struct, subprocess, sys, tempfile, zlib
+import argparse, base64, concurrent.futures as cf, html, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE, OUT = ROOT / "site", ROOT / "site" / "docs"
 ap = argparse.ArgumentParser()
 ap.add_argument("--zy", default="zy")
 ap.add_argument("--spec", default=str(ROOT.parent / "zhiyin" / "spec"))
+ap.add_argument("--next", metavar="X.Y", help="preview the drafts of docs/next/X.Y over the published pages; needs --out")
+ap.add_argument("--out", type=pathlib.Path, help="with --next: an empty or new folder for the preview, never site/")
 ARGS = ap.parse_args()
+if bool(ARGS.next) != bool(ARGS.out):
+    ap.error("--next and --out go together")
+if ARGS.next:
+    if ARGS.out.exists() and any(ARGS.out.iterdir()):
+        ap.error(f"{ARGS.out} is not empty")
+    shutil.copytree(SITE, ARGS.out, dirs_exist_ok=True)
+    SITE, OUT = ARGS.out, ARGS.out / "docs"
 esc = lambda s: html.escape(s, quote=False)
 
 GROUPS = [("1", "Get started", ""), ("2", "How zhiyin works", ""), ("3", "Essentials", "easy"),
           ("4", "Expression", "medium"), ("5", "Advanced", ""), ("6", "Reference", "")]
 VERSION = subprocess.run([ARGS.zy, "--version"], capture_output=True, text=True, check=True).stdout.split()[1]
+if ARGS.next:
+    VERSION = ARGS.next
 PLAYGROUND = "https://playground.zhiyin-lang.org/v" + ".".join(VERSION.split(".")[:2]) + "/"
 
 # ---- Colours: the rules of the playground's highlight.mjs
@@ -28,10 +39,11 @@ RULES = [(k, re.compile(r)) for k, r in [
     ("mark", r"!(?:tr|mordent|prall|turn)\[[^\]\n|{}]*\]"), ("mark", r"![a-z]+"), ("mark", r"\^\d"),
     ("note", r"[A-G](?:##|bb|#|b|=)?\d?(?![A-Za-z0-9_-])"), ("length", r"/\d+\.{0,2}"), ("rest", r"[rRq_](?![A-Za-z0-9_-])"),
     ("key", r"(?:free|small|trill-end)(?=\s*\{)"), ("key", r"8v[ab](?=\s*\{)"), ("key", r"clef[ \t]+(?:treble|bass)(?![A-Za-z0-9_-])"),
-    ("word", r"[a-z][A-Za-z0-9_-]*"), ("number", r"\d+(?:/\d+|\.\.\d+)?"), ("key", r"\*"), ("bar", r"\|"),
+    ("word", r"[a-z][A-Za-z0-9_-]*"), ("number", r"\d+(?:/\d+|\.\.\d+)?"), ("key", r"\*"), ("bar", r":\|:|\|:|:\||\|"),
     ("brace", r"[\[\](){}]"), ("tie", r"[~'-]")]]
 KEYWORDS = set("""title key time tempo part let block chord-symbols ornaments final-rit style major minor on off baroque modern
-piano violin cello flute guitar acciaccatura appoggiatura a-tempo ped triplet tuplet run cresc dim rit accel""".split())
+piano violin cello flute guitar acciaccatura appoggiatura a-tempo ped triplet tuplet run cresc dim rit accel
+upbeat ending segno coda fine to-coda dc ds dc-al-fine dc-al-coda ds-al-fine ds-al-coda""".split())
 DYNAMICS = set("ppp pp p mp mf f ff fff".split())
 
 
@@ -157,7 +169,22 @@ def run(source, wrong=False):
         return r.stderr, played, written, s, json.loads((tmp / "out" / "ir.json").read_text())
 
 
+def said_by_zy(source):
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp) / "piece.zy"
+        f.write_text(source.replace("␇", "\a") + "\n")  # the spec shows U+0007 as ␇
+        r = subprocess.run([ARGS.zy, "check", f], capture_output=True, text=True)
+        return r.stdout + r.stderr
+
+
 CACHE = {}
+SOON = {}  # text: the feature of the zhiyin loop it waits for; only in drafts
+
+
+def passes(feature):
+    """Whether the loop says the feature is done. Compiling is no proof: `tempo "Più mosso"` compiled before it meant faster."""
+    loop = json.loads((pathlib.Path(ARGS.spec).parent / "loops" / ARGS.next / "features.json").read_text())
+    return {f["id"]: f["passes"] for f in loop["features"]}[feature]
 
 
 def result(source, wrong=False):
@@ -283,6 +310,9 @@ def examples(text):
     """Every text a page compiles, so that they can be compiled side by side."""
     for kind, body in re.findall(r"^```(play|zy|wrong)\n(.*?)\n```$", text, re.M | re.S):
         yield body, kind == "wrong"
+    for feature, body in re.findall(r"^```soon (F\d+)\n(.*?)\n```$", text, re.M | re.S):
+        SOON[body] = feature
+        yield body, False
     for body in re.findall(r"^:::roll (.*)$", text, re.M):
         yield body, False
 
@@ -301,6 +331,9 @@ def render(text):
             kind, body = l[3:], "\n".join(lines[i + 1:j])
             if kind == "play":
                 out.append(card(body))
+            elif kind.startswith("soon "):
+                waits = not passes(kind[5:])
+                out.append(f'<div class="card">{code(body)}<p class="acts">Waits for {kind[5:]}.</p></div>' if waits else card(body))
             elif kind == "zy":
                 result(body)
                 out.append(code(body))
@@ -389,8 +422,19 @@ def page(path, title, description, body, current):
 
 def main():
     sources = {f: f.read_text() for f in sorted((ROOT / "docs" / "pages").glob("*.md"))}
+    if ARGS.next:
+        drafts = {f.name: f for f in (ROOT / "docs" / "next" / ARGS.next).glob("*.md")}
+        if not drafts:
+            sys.exit(f"no drafts in docs/next/{ARGS.next}")
+        sources = {f: t for f, t in sources.items() if f.name not in drafts} | {f: f.read_text() for f in drafts.values()}
     why = (ROOT / "docs" / "why.md").read_text()
     errors = (pathlib.Path(ARGS.spec) / "errors.md").read_text()
+    # The spec must be that of the same version: `zy` has to report each code for its own example.
+    pairs = re.findall(r"^### ([EWH]\d{4})\n(?:(?!^### ).)*?^```zy\n(.*?)\n```$", errors, re.M | re.S)
+    with cf.ThreadPoolExecutor(6) as pool:
+        strange = [c for (c, _), said in zip(pairs, pool.map(lambda x: said_by_zy(x[1]), pairs)) if c not in said]
+    if strange or not pairs:
+        sys.exit(f"spec/errors.md is not that of this zy ({VERSION}), which does not report: {', '.join(strange)}")
     # the list of errors is the compiler's own; only its first lines are ours
     errors = "# Every error, explained\n" + (ROOT / "docs" / "errors-intro.md").read_text() + errors[errors.index("\n## "):].replace("```zy\n", "```text\n")
     sources[pathlib.Path("62-errors.md")] = errors
@@ -400,7 +444,9 @@ def main():
     with cf.ThreadPoolExecutor(6) as pool:
         for job, r in zip(jobs, pool.map(lambda j: run(*j), jobs)):
             CACHE[job] = r
-    bad = [str(r) for r in CACHE.values() if isinstance(r, ValueError)]
+    if SOON and not ARGS.next:
+        sys.exit("`soon` is for drafts; these pages are published: " + ", ".join(sorted(set(SOON.values()))))
+    bad = [str(r) for (text, _), r in CACHE.items() if isinstance(r, ValueError) and not (text in SOON and not passes(SOON[text]))]
     if bad:
         sys.exit("\n\n".join(bad))
 
@@ -454,6 +500,8 @@ def main():
          f'<main class="why"><div class="lead"><div class="in"><h1>{inline(title.replace(". ", ".|", 1)).replace("|", "<br>")}</h1></div></div><article class="in doc">{body}</article></main>', "/why.html")
     (OUT / "docs.css").write_text(base + header_css + footer_css + "\n" + colours + "\n" + (ROOT / "docs" / "docs.css").read_text())
     (OUT / "docs.js").write_text((ROOT / "docs" / "docs.js").read_text())
+    for text, feature in sorted(SOON.items(), key=lambda x: x[1]):
+        print(f"{feature} {'is done: change `soon` to `play`' if passes(feature) else 'waits'}: {text.splitlines()[-1][:70]}")
     print(f"{len(pages)} pages, {len(jobs)} examples, zhiyin {VERSION}")
 
 
