@@ -85,10 +85,21 @@ header nav a:hover,header nav a[aria-current]{color:var(--redtext)}
 .hero .pron{margin-top:14px;font-size:clamp(22px,2.6vw,32px);font-weight:500;line-height:1.2;color:var(--muted)}
 .hero .def{margin-top:10px;font-size:clamp(19px,2.2vw,27px);line-height:1.35}.hero .def i{font-weight:600;color:var(--redtext)}
 .hero .tag{margin-top:32px;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
-.hero .soon{margin-top:12px;font-size:16px;color:var(--muted)}.soon a,.soon button{padding:0;border:0;background:none;color:var(--redtext);font:600 16px/1.45 Figtree,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.inst{display:flex;align-items:center;justify-content:space-between;gap:14px;width:max-content;max-width:100%;margin-top:28px;padding:10px 10px 10px 18px;border-radius:12px;background:var(--panel);color:#F1ECE0}
-.inst code{font-size:14.5px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
-.copy{flex:none;min-height:44px;min-width:86px;padding:0 16px;border:0;border-radius:9px;background:var(--red);color:#fff;font:700 16px/1 Figtree,Arial,sans-serif;cursor:pointer}.copy:hover{background:var(--deep)}.inst .copy:focus-visible{outline-color:#F6B5A4}
+.hero .soon{margin-top:12px;font-size:16px;color:var(--muted)}.soon a{color:var(--redtext);font:600 16px/1.45 Figtree,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+/* Install: a tab for each system. The box is dark day and night, so its colors are fixed. */
+.inst{max-width:580px;margin-top:28px;border-radius:12px;background:var(--panel);color:#F1ECE0}
+.inst .head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 8px;border-bottom:1px solid #443C33}
+.inst [role=tablist]{display:flex}
+.inst [role=tab]{min-height:50px;margin-bottom:-1px;padding:0 13px;border:0;border-bottom:3px solid transparent;background:none;color:#B3AA9A;font:600 16px/1 Figtree,Arial,sans-serif;cursor:pointer}
+.inst [role=tab]:hover{color:#F1ECE0}.inst [role=tab][aria-selected=true]{color:#F1ECE0;border-bottom-color:#E4705F}
+.copy{flex:none;min-height:38px;min-width:80px;margin-bottom:5px;padding:0 16px;border:0;border-radius:9px;background:var(--red);color:#fff;font:700 16px/1 Figtree,Arial,sans-serif;cursor:pointer}.copy:hover{background:var(--deep)}
+.inst :focus-visible{outline:3px solid #F6B5A4;outline-offset:-3px}
+/* The commands share one cell, so the box is as tall as the longest and nothing moves between tabs. A phone has no room to spare. */
+.cmds{display:grid}
+.cmd{grid-area:1/1;display:flex;align-items:center;min-height:76px;padding:14px 20px;border-radius:12px}
+.cmd:not(.on){visibility:hidden}
+.inst code{font-size:14.5px;font-weight:500;line-height:1.5;font-variant-ligatures:none;overflow-wrap:anywhere}
+@media(max-width:760px){.inst [role=tab]{padding:0 9px}.cmd:not(.on){display:none}}
 .hero .in>svg{width:100%;max-width:430px;height:auto;justify-self:end}
 .wave path{fill:var(--cream)}
 .wave{width:100%;height:40px;margin-bottom:-1px}
@@ -113,8 +124,15 @@ header nav a:hover,header nav a[aria-current]{color:var(--redtext)}
 <p class="def"><i>noun:</i> the one who understands the sound</p>
 <p class="tag">A modern computer language to compose music</p>
 <p>Type the notes, see the score, and hear it play.</p>
-<div class="inst" id="install"><code>curl -fsSL https://zhiyin-lang.org/install.sh | sh</code><button class="copy" type="button">Copy</button></div>
-<p class="soon"><button type="button" id="os"></button> Or <a href="#try">try it in the browser</a>, with nothing to install.</p></div>
+<div class="inst" id="install">
+<div class="head" hidden><div role="tablist" aria-label="Your computer"><button type="button" role="tab" id="tab-mac" aria-controls="cmd-mac" aria-selected="true">Mac</button><button type="button" role="tab" id="tab-linux" aria-controls="cmd-linux" aria-selected="false">Linux</button><button type="button" role="tab" id="tab-win" aria-controls="cmd-win" aria-selected="false">Windows</button></div><button class="copy" type="button">Copy</button></div>
+<div class="cmds">
+<div class="cmd on" role="tabpanel" id="cmd-mac" aria-labelledby="tab-mac" tabindex="0"><code>curl -fsSL https://zhiyin-lang.org/install.sh | sh</code></div>
+<div class="cmd" role="tabpanel" id="cmd-linux" aria-labelledby="tab-linux" tabindex="0"><code>curl -fsSL https://zhiyin-lang.org/install.sh | sh</code></div>
+<div class="cmd" role="tabpanel" id="cmd-win" aria-labelledby="tab-win" tabindex="0"><code>powershell -ExecutionPolicy Bypass -c "irm https://zhiyin-lang.org/install.ps1 | iex"</code></div>
+</div>
+</div>
+<p class="soon">Or <a href="#try">try it in the browser</a>, with nothing to install.</p></div>
 <svg class="seal" tabindex="0" viewBox="0 0 400 400" role="img" aria-label="Bo Ya playing the guqin, carved in a red seal with the characters for zhiyin"><path d="M46 8C120 4 280 10 356 7Q392 8 393 46C396 130 390 270 394 352Q392 392 354 393C270 396 130 390 48 394Q9 392 8 354C4 270 11 130 7 48Q8 10 46 8Z" fill="#B5382A"></path><path d="M184 192C112 200 70 246 54 316L314 316C298 246 256 200 184 192Z" fill="#F7F3EA"></path><g class="head"><path d="M140 49L230 41" fill="none" stroke="#F7F3EA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="184" cy="48" rx="27" ry="23" fill="#B5382A" stroke="#F7F3EA" stroke-width="8"></ellipse><ellipse cx="184" cy="128" rx="82" ry="70" fill="#B5382A" stroke="#F7F3EA" stroke-width="8"></ellipse><path d="M116 128C116 96 150 90 184 103C218 90 252 96 252 128L252 170L116 170Z" fill="#F7F3EA"></path><path d="M104 140C114 168 130 174 148 168C164 161 176 163 184 169C192 163 204 161 220 168C238 174 254 168 264 140C272 200 236 246 190 280Q184 284 178 280C132 246 96 200 104 140Z" fill="#B5382A" stroke="#F7F3EA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><g class="calm"><path d="M171 188Q184 202 197 188Z" fill="#F7F3EA"></path><path d="M130 134Q144 147 158 134M210 134Q224 147 238 134" fill="none" stroke="#B5382A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="happy"><path d="M130 144Q144 126 158 144M210 144Q224 126 238 144" fill="none" stroke="#B5382A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="184" cy="196" rx="12" ry="13" fill="#F7F3EA"></ellipse><ellipse cx="132" cy="166" rx="11" ry="6" fill="#E9A58C"></ellipse><ellipse cx="236" cy="166" rx="11" ry="6" fill="#E9A58C"></ellipse></g><path d="M152 208Q158 232 172 250M216 208Q210 232 196 250" fill="none" stroke="#F7F3EA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g><path d="M84 276Q94 300 124 312M284 276Q274 300 244 312" fill="none" stroke="#B5382A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 318L378 318L378 350L22 350Z" fill="#F7F3EA" stroke="#B5382A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path class="str" style="animation-delay:60ms" d="M30 326.0H370" fill="none" stroke="#B5382A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path class="str" style="animation-delay:120ms" d="M30 331.3H370" fill="none" stroke="#B5382A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path class="str" style="animation-delay:180ms" d="M30 336.6H370" fill="none" stroke="#B5382A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path class="str" style="animation-delay:240ms" d="M30 341.9H370" fill="none" stroke="#B5382A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="106" cy="320" rx="17" ry="11" fill="#F7F3EA" stroke="#B5382A" stroke-width="6"></ellipse><ellipse cx="262" cy="320" rx="17" ry="11" fill="#F7F3EA" stroke="#B5382A" stroke-width="6"></ellipse><path d="M36 367q20.5 -11 41 0t41 0t41 0t41 0t41 0t41 0t41 0t41 0" fill="none" stroke="#F7F3EA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M333.4 32.1V88.1H341.3V83.2H351.3V87.1H359.5V32.1ZM341.3 75.5V39.7H351.3V75.5ZM305.8 26.3C304.5 34 301.9 41.9 298.2 46.8C300.1 47.8 303.3 50.1 304.8 51.5C306.5 49 308.1 45.9 309.4 42.4H312.2V51.5V53.2H299.5V60.9H311.6C310.5 68.8 307.3 77.3 298.5 83.7C300.2 85 303.3 88.2 304.3 89.9C310.9 85.1 314.9 78.7 317.3 72C320.6 76.2 324.5 81.3 326.7 84.9L332.2 77.9C330.4 75.7 322.8 67.1 319.4 63.7L319.8 60.9H331.6V53.2H320.4V51.6V42.4H330V34.8H312C312.6 32.5 313.2 30.2 313.7 27.8Z" fill="#F7F3EA"></path><path d="M341.3 112.9C340.7 115.5 339.4 118.8 338.3 121.3H324.3C323.7 118.9 322.4 115.5 320.8 112.9ZM325.1 100.8C325.8 102.2 326.6 104 327.2 105.7H304.2V112.9H319.2L312.6 114.2C313.7 116.3 314.7 119 315.4 121.3H300.4V128.6H361.7V121.3H347.2L350.6 114.3L344.1 112.9H358.5V105.7H336.5C335.8 103.7 334.7 101.3 333.6 99.5ZM317.1 150.2H345.3V155.1H317.1ZM317.1 144.1V139.5H345.3V144.1ZM308.8 132.8V164.2H317.1V161.9H345.3V164.1H353.9V132.8Z" fill="#F7F3EA"></path></svg>
 </div>
 </section>
@@ -764,18 +782,35 @@ home.text = home.text || EXAMPLES[0][1];
 $('len').innerHTML = [[1, 'whole'], [2, 'half'], [4, 'quarter'], [8, 'eighth'], [16, 'sixteenth']].map(([len, name]) =>
   `<div><svg viewBox="-14 -44 44 58" aria-hidden="true"><g fill="${ink}" stroke="${ink}">${note({step: 33, len}, 0, -25)}</g></svg><code>/${len}</code><span>${name}</span></div>`).join('');
 
-// ---- Install: one line for this computer, and the other on request
-{ const box = $('install'), line = box.querySelector('code'), copy = box.querySelector('.copy'), other = $('os');
-  const LINES = {nix: 'curl -fsSL https://zhiyin-lang.org/install.sh | sh', win: 'powershell -ExecutionPolicy Bypass -c "irm https://zhiyin-lang.org/install.ps1 | iex"'};
-  let os = /Windows/.test(navigator.userAgent) ? 'win' : 'nix';
-  const show = () => { line.textContent = LINES[os]; other.textContent = os === 'nix' ? 'On Windows?' : 'On macOS or Linux?'; };
-  other.addEventListener('click', () => { os = os === 'nix' ? 'win' : 'nix'; show(); });
+// ---- Install: a tab for each system, open on the visitor's own. Without this script the Mac and Linux command shows.
+{ const box = $('install'), head = box.querySelector('.head'), tabs = [...box.querySelectorAll('[role=tab]')], copy = head.querySelector('.copy');
+  let line, timer;
+  const pick = n => {
+    clearTimeout(timer); copy.textContent = 'Copy';
+    tabs.forEach((tab, i) => {
+      const panel = $(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected', i === n); tab.tabIndex = i === n ? 0 : -1; panel.classList.toggle('on', i === n);
+      if (i === n) line = panel.querySelector('code');
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => pick(i));
+    tab.addEventListener('keydown', e => {
+      const to = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1}[e.key];
+      if (to === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const n = (to + tabs.length) % tabs.length;
+      pick(n); tabs[n].focus();
+    });
+  });
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(line.textContent); copy.textContent = 'Copied'; }
     catch { getSelection().selectAllChildren(line); copy.textContent = 'Selected'; }
-    setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
+    clearTimeout(timer); timer = setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
   });
-  show(); }
+  const ua = navigator.userAgent; // Android says Linux too, but cannot run the Linux line
+  pick(/Windows/.test(ua) ? 2 : /Linux/.test(ua) && !/Android/.test(ua) ? 1 : 0);
+  head.hidden = false; }
 { const tune = read('melody: C4/4 C G G | A A G/2 | F/4 F E E | D D C/2'), score = $('twinkle');
   draw(score, tune); watch(score, () => draw(score, tune));
   $('hear-twinkle').addEventListener('click', e => playPiece(tune, e.currentTarget, 'Hear it', score)); }
