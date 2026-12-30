@@ -1,16 +1,16 @@
-# Music is a universal language. zhiyin writes it down as human expression.
-Three reasons this language exists.
+# zhiyin bridges two forms of expression: music and computing.
+A score tells a person what to play. A program tells a computer what to do. zhiyin is both. It is designed around three principles.
 
 ## 1. What you see is what you hear
-I want a language that is friendly to people first, in the spirit of Ruby. A line of zhiyin reads the way a musician would say it: this note, this long, softly. It is also all you need. The page and the sound both come from it.
+The semantics of zhiyin follow the way musicians compose. Pitches, dynamics, ornaments and parts are all part of the language itself. One source gives both the score and the sound, so what is on the page is what you hear. The language is rooted in music theory, and will stay rooted there as it grows.
 ```play
 melody: C4/4 C G G | A A G/2 | F/4 F E E | D D C/2
 ```
 
-## 2. The small things are the music
-Think of a concert pianist playing a phrase. The notes are on the page. The elegance is in how they are played: a swell, a trill, a rit. before the last note.
+## 2. Capture the elegance of musical expression
+Two concert pianists can play the same notes and give you two different pieces of music. The difference is in the nuances: how soft a *piano* is, how a phrase swells, how long a *rit.* holds back the ending. zhiyin is designed to capture those nuances, and not just to produce sounds.
 
-Music made by a computer mostly leaves that out. So I want a language that can say it. Here is the same tune twice:
+Here is the same tune twice:
 
 :::compare
 
@@ -18,10 +18,9 @@ Music made by a computer mostly leaves that out. So I want a language that can s
 tempo 100
 melody: p cresc { (C4/4 C G G | A A G/2) } | mf F/4 F E E | rit { D D C/2!fermata }
 ```
-Every one of those marks is a word you can write, and zhiyin plays it.
 
-## 3. Learn it, then write it together
-I want zhiyin to help people learn music, from the first note to advanced ideas. Mozart took this same nursery tune and wrote twelve variations on it. That is the path: start small, and grow.
+## 3. Make composition approachable
+zhiyin is designed for musicians of every level. A complete beginner can write one line and hear it right away. A master composer should be able to craft a symphony in the same language. The path between them is learned a little at a time.
 
 :::ladder
 
@@ -39,8 +38,6 @@ block 3..4 {
 }
 ```
 
-Because the music is text, people can share it, compare versions, and build on each other’s work, the way programmers do.
-
-**Where it is going.** One day I want a framework on top of zhiyin that helps people compose pieces as rich as those of Mozart, Chopin and Beethoven.
+知音 is the friend who truly hears your music. zhiyin is a language made to listen that closely.
 
 :::doors
