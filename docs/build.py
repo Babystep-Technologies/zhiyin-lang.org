@@ -496,7 +496,7 @@ def main():
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
 
     title, body, *_ = render(thesis)
-    page(SITE / "thesis.html", "Thesis – zhiyin", "zhiyin bridges two forms of expression, music and computing. Three principles: what you see is what you hear, capture the elegance of musical expression, and make composition approachable.",
+    page(SITE / "thesis.html", "Thesis – zhiyin", "zhiyin bridges two forms of expression, music and computing. Three principles: what you see is what you hear, capture the details, and make composition approachable.",
          f'<main class="thesis"><div class="lead"><div class="in"><h1>{inline(title.replace(". ", ".|", 1)).replace("|", "<br>")}</h1></div></div><article class="in doc">{body}</article></main>', "/thesis.html")
     (OUT / "docs.css").write_text(base + header_css + footer_css + "\n" + colours + "\n" + (ROOT / "docs" / "docs.css").read_text())
     (OUT / "docs.js").write_text((ROOT / "docs" / "docs.js").read_text())

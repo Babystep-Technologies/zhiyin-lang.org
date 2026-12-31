@@ -7,7 +7,7 @@ The semantics of zhiyin follow the way musicians compose. Pitches, dynamics, orn
 melody: C4/4 C G G | A A G/2 | F/4 F E E | D D C/2
 ```
 
-## 2. Capture the elegance of musical expression
+## 2. Capture the details
 Two concert pianists can play the same notes and give you two different pieces of music. The difference is in the nuances: how soft a *piano* is, how a phrase swells, how long a *rit.* holds back the ending. zhiyin is designed to capture those nuances, and not just to produce sounds.
 
 Here is the same tune twice:
