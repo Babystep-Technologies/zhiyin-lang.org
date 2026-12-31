@@ -47,6 +47,8 @@ footer{border-top:2px solid var(--edge)}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-block:22px;font-size:16px}
 footer span{margin-right:auto}
 footer a{display:flex;align-items:center;min-height:44px}
+footer .star{gap:8px;padding-inline:14px;border:2px solid var(--edge);border-radius:10px;font-weight:600;text-decoration:none}
+footer .star:hover{color:var(--redtext);border-color:currentColor}
 .hl-key{color:#C9A0E8;font-weight:600}.hl-label{color:#8FC1F0;font-weight:600}.hl-mark{color:#F0A0C8}.hl-length{color:#F0C060}.hl-string{color:#8FD19E}.hl-comment{color:#B3AA9A;font-style:italic}.hl-bar,.hl-brace,.hl-tie,.hl-rest{color:#B3AA9A}
 /* The docs and the thesis. docs/build.py puts the homepage's colors, header and footer before this. */
 .docs{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-top:28px;padding-bottom:64px}
