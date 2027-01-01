@@ -18,12 +18,12 @@ That is “Twinkle Twinkle Little Star”. The first time, zhiyin downloads its 
 > **Use single quotes.** Your terminal gives `|` and `!` meanings of its own. Single quotes keep them as music.
 
 ## 3. Change it
-Press the up arrow, change a note, and play it again. Or add a word: `rit` slows the last two bars down.
+Press the up arrow, change a note, and play it again. Or try a new tune with a word in it: this scale falls twice, and the second time `rit` slows it down. *Molto* means “a lot”.
 ```sh
-$ zy play 'C4/4 C G G | A A G/2 | rit { F/4 F E E | D D C/2 }'
+$ zy play 'C5/8 B4 A G F E D C | rit "molto rit." { C5 B4 A G F E D C } | C/1'
 ```
 ```play
-melody: C4/4 C G G | A A G/2 | rit { F/4 F E E | D D C/2 }
+melody: C5/8 B4 A G F E D C | rit "molto rit." { C5 B4 A G F E D C } | C/1
 ```
 
 ## If something goes wrong
