@@ -351,9 +351,9 @@ def inline(t):
     kept = []
 
     def keep(m):
-        kept.append(f"<code>{esc(m[1])}</code>")
+        kept.append(f"<code>{esc(m[2].strip() if len(m[1]) > 1 else m[2])}</code>")
         return f"\0{len(kept) - 1}\0"
-    t = esc(re.sub(r"`([^`]+)`", keep, t))
+    t = esc(re.sub(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", keep, t))
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
@@ -522,7 +522,7 @@ def main():
     if strange or not pairs:
         sys.exit(f"spec/errors.md is not that of this zy ({VERSION}), which does not report: {', '.join(strange)}")
     # the list of errors is the compiler's own; only its first lines are ours
-    errors = "# Every error, explained\n" + (ROOT / "docs" / "errors-intro.md").read_text() + errors[errors.index("\n## "):].replace("```zy\n", "```text\n")
+    errors = "# Errors\n" + (ROOT / "docs" / "errors-intro.md").read_text() + errors[errors.index("\n## "):].replace("```zy\n", "```text\n")
     sources[pathlib.Path("62-errors.md")] = errors
     jobs = {(BAR, False), (PLAIN, False), (MARKED, False)}
     for t in [*sources.values(), thesis]:
