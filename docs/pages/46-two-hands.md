@@ -1,5 +1,12 @@
 # Two hands
-A piano part has two staves. For a part called `pno`, `pno.rh` is the right hand and `pno.lh` the left.
+```concept Staff | Organizing a piece
+The five lines one hand or one player reads from. A piano part has two: `rh` for the right hand and `lh` for the left.
+--- example
+part pno piano
+pno.rh: C5/1
+pno.lh: C3/1
+```
+
 ```play
 part pno piano
 

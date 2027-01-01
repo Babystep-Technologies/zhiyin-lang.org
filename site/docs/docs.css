@@ -125,3 +125,17 @@ th,td{padding:8px 26px 8px 0;border-bottom:1px solid var(--line);text-align:left
 @media(max-width:899px){.docs{grid-template-columns:minmax(0,1fr);padding-top:16px}.docs aside{position:static;max-height:none;margin:0;padding:0}
 #menu{margin-top:10px;border:2px solid var(--line);border-radius:10px}#menu summary{display:block;padding:10px 14px;font-weight:700;cursor:pointer}#menu summary::after{content:"+";float:right}#menu[open] summary::after{content:"–"}#menu nav{padding:0 12px 14px}.docs aside li a{padding-block:9px}
 .zy,.plain,.term{font-size:15px}th,td{padding-right:18px}}
+.concept{margin-top:18px;padding:14px 18px 18px;border:2px solid var(--edge);border-radius:14px;background:var(--sheet);scroll-margin-top:56px}
+.concept:target{outline:3px solid var(--redtext);outline-offset:3px}
+.concept .kind{margin:0;font-size:14.5px;font-weight:700}.concept h3{margin:0;font-size:22px}.concept p{margin-top:6px}.concept .pair+p{margin-top:12px}
+.pair{display:flex;flex-wrap:wrap;gap:1px;margin-top:12px;border-radius:10px;overflow:hidden;background:#6B6258}
+.pair div{flex:1 1 240px;min-width:0;padding:10px 14px 12px;background:var(--panel);color:#F1ECE0}
+.pair span{display:block;font-size:13.5px;font-weight:600;color:#CFC6B8}
+.pair pre{margin:2px 0 0;overflow-x:auto;white-space:pre;font:500 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none}
+.pair b{color:#F6B5A4;font-weight:700}.pair pre:focus-visible{outline-color:#F6B5A4}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.areas[hidden]{display:none}
+.areas button{min-height:42px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);color:var(--ink);font:700 15.5px/1 Figtree,Arial,sans-serif;cursor:pointer}.areas button:hover{background:var(--hover)}
+.areas button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.doc .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;padding:0;list-style:none}
+.ideas li{display:flex;flex-direction:column;margin:0!important;padding:14px 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);min-width:0}
+.ideas h3{margin:0;font-size:18.5px}.ideas p{margin-top:5px;font-size:16px;line-height:1.45}.ideas .pair pre{font-size:13.5px;white-space:pre-wrap}.ideas .pair div{flex-basis:100%}.ideas .in-page{margin-top:auto;padding-top:10px}

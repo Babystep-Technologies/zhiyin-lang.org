@@ -1,12 +1,30 @@
 # Keys and accidentals
-In G major every F is sharp. Say the key once, and a plain `F` means F-sharp, just as on a printed score.
+```concept Key-aware notes | Writing less
+Say the key once, and plain letters follow it, as on a printed score. In G major, `F` means F-sharp.
+--- write
+key G major
+melody: G4/4 F G/2
+--- reads
+key G major
+melody: G4/4 F# G/2
+```
 ```play
 key G major
 melody: G4/4 G D5 D | E E D/2 | C/4 C B4 B | A F G/2
 ```
 
 ## Going against the key
-`=` makes a note natural, `#` sharp and `b` flat. It lasts until the barline, for that letter in that octave.
+`=` makes a note natural, `#` sharp and `b` flat.
+```concept Accidentals last one bar | Writing less
+A sharp, flat or natural holds until the barline, for that letter in that octave.
+--- write
+key G major
+melody: F=4/4 F G/2 | F/1
+--- reads
+key G major
+melody: F=4/4 F= G/2 | F#/1
+```
+
 ```play
 key G major
 melody: F=4/4 G F G | F G/2.
@@ -23,7 +41,28 @@ melody: A4/4 B C5 D | E D C B4 | A/1
 ```
 
 ## A key for part of a piece
-Put braces after the key, and it holds only for the blocks inside. [Blocks](parts.html) are on the next pages.
+```concept Key scope | Organizing a piece
+A key with braces holds only for the blocks inside.
+--- write
+key D major {
+  block 1 {
+    melody: F4/1 |
+  }
+}
+block 2 {
+  melody: F4/1 |
+}
+--- hear
+block 1 {
+  melody: F#4/1 |
+}
+block 2 {
+  melody: F4/1 |
+}
+--- note
+[Blocks](parts.html) are on the next pages.
+```
+
 ```play
 part vn violin
 

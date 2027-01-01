@@ -1,5 +1,12 @@
 # D.C., D.S. and coda
-Some pieces go back to an earlier place and end there. The words for it are Italian, and they print as musicians know them.
+```concept Jump | Time and order
+The music goes back to an earlier place, and may end there. The words for it are Italian, and they print as musicians know them.
+--- write
+melody: C4/1 fine | G dc-al-fine
+--- hear
+melody: C4/1 | G | C
+```
+
 
 ## Back to the beginning
 “Twinkle Twinkle” starts with a tune, has a middle, and ends with the first tune again. So you can write the whole song in six bars:

@@ -15,7 +15,13 @@ melody: C4/4 C G/2 | A/8 A A A G/2 | F/4. F/8 E/4 r | D D C/2
 It goes on to `/32` and `/64`.
 
 ## Write it once
-A length stays until you change it. In `C4/4 C G/2`, the second C is a quarter note too.
+```concept Carried length | Writing less
+A note without a length uses the last one you wrote on that line.
+--- write
+melody: C4/4 C G/2
+--- reads
+melody: C4/4 C/4 G/2
+```
 
 ## Dots
 A dot adds half as much again: `/4.` is a beat and a half.
@@ -30,7 +36,13 @@ melody: C4/4 r G r | R | C/1
 ```
 
 ## If a bar doesn’t add up
-zhiyin counts the beats and tells you in musical terms:
+```concept Checked bars | Time and order
+zhiyin counts the beats in every bar. If a bar doesn’t add up, you get an error in musical terms instead of a wrong score.
+--- example
+melody: C4/4 C G G | A A G/2
+```
+
+Here the first bar is a beat short:
 ```wrong
 melody: C4/4 C G | A A G/2
 ```

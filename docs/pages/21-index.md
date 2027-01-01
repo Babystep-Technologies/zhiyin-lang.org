@@ -1,7 +1,7 @@
 # The big picture
 zhiyin is a compiler for music. It reads your text in small steps and ends with two things: a **score** to read and a **sound** to hear.
 
-Follow one bar of “Twinkle Twinkle” through it. **Click each step.**
+Follow one bar of “Twinkle Twinkle” through it. **Click each step.** For the ideas behind the language, see [Concepts](concepts.html).
 
 :::walk
 

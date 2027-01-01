@@ -5,9 +5,10 @@
 
 Every example is compiled by the real `zy`, drawn by `verovio` and played from the compiler's own
 performance, and every mistake shows the compiler's own message, so the docs cannot disagree with
-the language. The build stops when an example no longer compiles. Commit what it writes.
+the language. The same goes for the concept boxes: what you write and what zhiyin is said to read
+must give the same score and sound. The build stops when an example no longer compiles. Commit what it writes.
 """
-import argparse, base64, concurrent.futures as cf, html, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, zlib
+import argparse, base64, concurrent.futures as cf, difflib, html, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE, OUT = ROOT / "site", ROOT / "site" / "docs"
@@ -166,7 +167,7 @@ def run(source, wrong=False):
         s = s.replace(old, f"s{zlib.crc32(source.encode()):x}")
         width = int(re.search(r'viewBox="0 0 (\d+)', s)[1])
         s = s.replace("<svg ", f'<svg class="sc" role="img" aria-label="The score of this example" style="--w:{width}" ', 1)
-        return r.stderr, played, written, s, json.loads((tmp / "out" / "ir.json").read_text())
+        return r.stderr, played, written, s, json.loads((tmp / "out" / "ir.json").read_text()), (tmp / "out" / "score.musicxml").read_bytes()
 
 
 def said_by_zy(source):
@@ -178,6 +179,7 @@ def said_by_zy(source):
 
 
 CACHE = {}
+TITLES = {}  # page: its title
 SOON = {}  # text: the feature of the zhiyin loop it waits for; only in drafts
 
 
@@ -211,7 +213,7 @@ def link(source):
 
 
 def card(source):
-    _, played, _, svg, _ = result(source)
+    _, played, _, svg, *_ = result(source)
     return (f'<div class="card">{code(source)}<div class="sheet" tabindex="0">{svg}</div><p class="acts">{play_button(played)}'
             f'<a href="{link(source)}">Open in the playground</a></p></div>')
 
@@ -226,6 +228,67 @@ def roll(notes, colour, span=None):
     bars = "".join(f'<rect x="{t * 700 / span + 1:.1f}" y="{78 - (v - 24) * .82:.1f}" width="{max(d * 700 / span - 2, 2):.1f}" height="{(v - 24) * .82:.1f}" rx="2"/>'
                    for t, d, _, v, _ in notes)
     return f'<svg class="roll {colour}" viewBox="0 0 700 80" role="img" aria-label="Each note as a bar: taller is louder, wider is longer">{bars}<path d="M0 79H700"/></svg>'
+
+
+# ---- Concepts: a box on the page that teaches each one, and all of them on the Concepts page
+AREAS = ["Writing less", "Reading the text", "Organizing a piece", "Time and order", "Score and sound"]
+CONCEPTS = []  # (area, name, page, {"say", "write", "reads", "hear", "example", "note"}), in the order of the pages
+
+
+def concept(head, body):
+    """```concept Name | Area: what it is, then parts that start with `--- write` and so on."""
+    name, area = head.split(" | ")
+    if area not in AREAS:
+        sys.exit(f"{name}: no area {area!r}")
+    parts = dict(zip(["say", *re.findall(r"^--- (\w+)$", body, re.M)], [t.strip("\n") for t in re.split(r"^--- \w+$", body, flags=re.M)]))
+    if set(parts) - {"say", "write", "reads", "hear", "example", "note"} or ("write" in parts) != ("reads" in parts or "hear" in parts):
+        sys.exit(f"{name}: parts are {', '.join(parts)}")
+    return area, name, parts
+
+
+def same_music(name, parts):
+    """What zhiyin is said to read must give the same score and sound as what you write; `hear` only the same sound."""
+    if "write" in parts:
+        a, b = result(parts["write"]), result(parts.get("reads") or parts["hear"])
+        if isinstance(a, ValueError) or isinstance(b, ValueError):
+            return  # reported with the other examples
+        if a[1] != b[1] or "reads" in parts and a[5] != b[5]:
+            sys.exit(f"{name}: these two are not the same music:\n{parts['write']}\n\n{parts.get('reads') or parts['hear']}")
+
+
+def filled_in(a, b):
+    """b, with the words, numbers and signs that are not in a marked."""
+    a, b = (re.findall(r"\s+|[A-Za-z-]+|\d+|.", t) for t in (a, b))
+    out = ""
+    for what, _, _, i, j in difflib.SequenceMatcher(None, a, b, False).get_opcodes():
+        t = esc("".join(b[i:j]))
+        out += t if what == "equal" or not t.strip() else f"<b>{t}</b>"
+    return out
+
+
+def pair(parts):
+    one = lambda label, t: f'<div><span>{label}</span><pre tabindex="0">{t}</pre></div>'
+    if "example" in parts:
+        return f'<div class="pair">{one("For example", esc(parts["example"]))}</div>'
+    if "write" not in parts:
+        return ""
+    other = parts.get("reads") or parts["hear"]
+    return f'<div class="pair">{one("You write", esc(parts["write"]))}{one("zhiyin reads" if "reads" in parts else "You hear", filled_in(parts["write"], other))}</div>'
+
+
+def concept_box(name, parts):
+    note = f'<p>{inline(parts["note"])}</p>' if "note" in parts else ""
+    return (f'<section class="concept" id="concept-{slug(name)}"><p class="kind"><a href="concepts.html">Concept</a></p><h3>{esc(name)}</h3>'
+            f'<p>{inline(parts["say"])}</p>{pair(parts)}{note}</section>')
+
+
+def concept_list(titles):
+    out = '<div class="areas" role="group" aria-label="Show" hidden>' + "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}">{a}</button>' for i, a in enumerate(["All", *AREAS])) + "</div>"
+    for area in AREAS:
+        cards = "".join(f'<li><h3>{esc(n)}</h3><p>{inline(x["say"])}</p>{pair(x)}<p class="in-page"><a href="{page}.html#concept-{slug(n)}" aria-label="{esc(n)}, in {esc(titles[page])}">{inline(titles[page])}</a></p></li>'
+                        for a, n, page, x in CONCEPTS if a == area)
+        out += f'<section class="area"><h2 id="{slug(area)}">{area}</h2><ul class="ideas">{cards}</ul></section>'
+    return out
 
 
 # ---- Blocks with a name
@@ -310,6 +373,10 @@ def examples(text):
     """Every text a page compiles, so that they can be compiled side by side."""
     for kind, body in re.findall(r"^```(play|zy|wrong)\n(.*?)\n```$", text, re.M | re.S):
         yield body, kind == "wrong"
+    for head, body in re.findall(r"^```concept ([^\n]*)\n(.*?)\n```$", text, re.M | re.S):
+        for part, source in concept(head, body)[2].items():
+            if part not in ("say", "note"):
+                yield source, False
     for feature, body in re.findall(r"^```soon (F\d+)\n(.*?)\n```$", text, re.M | re.S):
         SOON[body] = feature
         yield body, False
@@ -317,9 +384,17 @@ def examples(text):
         yield body, False
 
 
+def lead(text):
+    """The first sentences of a page, for its description."""
+    first = re.sub(r"^```concept [^\n]*\n(.*?)\n(?:---.*?\n)?```$", r"\1", text.split("\n", 1)[1], flags=re.M | re.S)
+    first = next(l for l in re.sub(r"^```.*?^```$|^:::.*?$", "", first, flags=re.M | re.S).split("\n") if l.strip())
+    return re.sub(r"[`*]|\]\([^)]*\)|\[", "", first)
+
+
 def render(text):
     """Markdown to (title, lead, html, [(id, heading)], [(id, heading, words)])."""
     lines, out, heads, words, lesson, i = text.strip().split("\n"), [], [], [["", "", ""]], None, 1
+    boxes = []
     title = lines[0][2:]
     say = lambda t: words[-1].__setitem__(2, words[-1][2] + " " + re.sub(r"[`*]|\]\([^)]*\)|\[", "", t))
     while i < len(lines):
@@ -343,13 +418,24 @@ def render(text):
                 out.append(terminal(body))
             elif kind == "text":
                 out.append(f'<pre class="plain" tabindex="0">{esc(body)}</pre>')
+            elif kind.startswith("concept "):
+                _, name, parts = concept(kind[8:], body)
+                out.append(concept_box(name, parts))
+                boxes.append([f"concept-{slug(name)}", name, re.sub("[`*]", "", " ".join(parts.values()))])
+                body = ""
             else:
                 sys.exit(f"unknown block {kind!r}")
             say(body)
             i = j + 1
         elif l.startswith(":::"):
             name, _, rest = l[3:].partition(" ")
-            out.append(named(name, rest))
+            if name == "concepts":
+                out.append(concept_list(TITLES))
+                for a in AREAS:
+                    heads.append((slug(a), a))
+                    words.append([slug(a), a, " ".join(c[1] for c in CONCEPTS if c[0] == a)])
+            else:
+                out.append(named(name, rest))
             i += 1
         elif l.startswith("## ") or l.startswith("### "):
             level, t = l.split(" ", 1)
@@ -379,7 +465,7 @@ def render(text):
             else:
                 out.append(f"<p>{inline(' '.join(block))}</p>")
             i = j
-    return title, "\n".join(out), heads, words, lesson
+    return title, "\n".join(out), heads, words + boxes, lesson
 
 
 # ---- The page around it, taken from the homepage so that there is one header, one footer and one set of colours
@@ -450,13 +536,24 @@ def main():
     if bad:
         sys.exit("\n\n".join(bad))
 
+    for f, t in sorted(sources.items(), key=lambda x: x[0].name):
+        page_name = f.stem.split("-", 1)[1]
+        TITLES[page_name] = t.split("\n", 1)[0][2:]
+        for head, body in re.findall(r"^```concept ([^\n]*)\n(.*?)\n```$", t, re.M | re.S):
+            area, name, parts = concept(head, body)
+            if name in [c[1] for c in CONCEPTS]:
+                sys.exit(f"two concepts are called {name}")
+            same_music(name, parts)
+            CONCEPTS.append((area, name, page_name, parts))
+
     OUT.mkdir(exist_ok=True)
     for old in OUT.glob("*.html"):
         old.unlink()
-    pages = []
+    pages, texts = [], {}
     for f, text in sorted(sources.items(), key=lambda x: x[0].name):
         number, name = f.stem.split("-", 1)
         pages.append((number[0], name, *render(text)))
+        texts[name] = text
     names = {p[1] for p in pages}
 
     def side(now):
@@ -483,7 +580,7 @@ def main():
         after = f'<a rel="next" href="{url(pages[i + 1])}"><small>Next</small>{inline(pages[i + 1][2])}</a>' if i + 1 < len(pages) else "<span></span>"
         toc = "".join(f'<li><a href="#{a}">{inline(t)}</a></li>' for a, t in heads)
         crumb = group[1] + (f" · {group[2]}" if group[2] else "")
-        page(OUT / f"{name}.html", f"{re.sub('[`*]', '', title)} – zhiyin docs", re.sub(r"\s+", " ", words[0][2]).strip()[:155],
+        page(OUT / f"{name}.html", f"{re.sub('[`*]', '', title)} – zhiyin docs", lead(texts[name])[:155],
              f'''<div class="in docs">
 <aside><label class="find"><span>Search the docs</span><input type="search" id="find" placeholder="Search the docs" autocomplete="off" spellcheck="false"></label><div id="found" role="status" hidden></div>
 <details id="menu"><summary>All pages</summary><nav aria-label="Docs">{side(name)}</nav></details></aside>
@@ -502,7 +599,7 @@ def main():
     (OUT / "docs.js").write_text((ROOT / "docs" / "docs.js").read_text())
     for text, feature in sorted(SOON.items(), key=lambda x: x[1]):
         print(f"{feature} {'is done: change `soon` to `play`' if passes(feature) else 'waits'}: {text.splitlines()[-1][:70]}")
-    print(f"{len(pages)} pages, {len(jobs)} examples, zhiyin {VERSION}")
+    print(f"{len(pages)} pages, {len(jobs)} examples, {len(CONCEPTS)} concepts, zhiyin {VERSION}")
 
 
 # The lessons that can be opened today, from the homepage's own list

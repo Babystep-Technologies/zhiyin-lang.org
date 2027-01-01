@@ -14,7 +14,18 @@ melody: C4/1~ | C~ | C/2 r
 ```
 
 ## If you forget
-When the last note of a bar runs over, zhiyin splits it at the barline and ties it for you. It also tells you how to write that yourself.
+```concept Automatic tie | Time and order
+When the last note of a bar runs over, zhiyin splits it at the barline and ties it for you.
+--- write
+time 3/4
+melody: C4/4 G/2. | E/2
+--- reads
+time 3/4
+melody: C4/4 G/2~ | G/4 E/2
+--- note
+It also tells you how to write the tie yourself.
+```
+
 ```play
 time 3/4
 melody: C4/4 G/2. | E/2

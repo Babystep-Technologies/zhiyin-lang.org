@@ -5,13 +5,27 @@ melody: [C4 E G]/2 [C4 F A] | [B3 D4 G]/2 [C4 E G]
 ```
 
 ## The same chord again
-`q` repeats the last chord.
+```concept Chord repeat | Writing less
+`q` plays the last chord on that line again.
+--- write
+melody: [C4 E G]/4 q q/2
+--- reads
+melody: [C4 E G]/4 [C4 E G] [C4 E G]/2
+```
+
 ```play
 melody: [C4 E G]/4 q q q | [C4 F A]/4 q q/2
 ```
 
 ## Chords by name
-You can write a chord the way a lead sheet does: a root, then what kind.
+```concept Named chords | Writing less
+Write a chord the way a lead sheet does, a root and then its kind, and zhiyin finds the notes.
+--- write
+melody: [C4 maj7]/1
+--- reads
+melody: [C4 E G B]/1
+```
+
 ```play
 melody: [D4 m7]/2 [G3 7] | [C4 maj7]/1
 ```
@@ -35,7 +49,16 @@ melody: [C4 maj7]/2 [A3 m7] | [D4 m7]/2 [G3 7]
 ```
 
 ## Your own names
-`let` names a chord so you can use it again.
+```concept Your own chord names | Writing less
+`let` gives a chord a name, so you can use it again.
+--- write
+let home = [C4 E G]
+melody: home/1
+--- reads
+let home = [C4 E G]
+melody: [C4 E G]/1
+```
+
 ```play
 let home = [C4 E G]
 let away = [B3 F4 G]

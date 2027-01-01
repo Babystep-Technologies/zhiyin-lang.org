@@ -1,5 +1,11 @@
 # Two voices
-Sometimes one staff carries two tunes at once. Give each its own line: `.1` is the upper voice and `.2` the lower.
+```concept Voice | Organizing a piece
+One of two tunes on the same staff. `.1` is the upper voice and `.2` the lower.
+--- example
+melody.1: C5/2 D
+melody.2: E4/1
+```
+
 ```play
 melody.1: C5/4 C G G | A A G/2
 melody.2: E4/2 E5    | F E
@@ -19,7 +25,15 @@ block 1..2 {
 ```
 
 ## Silence nobody sees
-`_` is a hidden rest. Time passes and nothing is printed. It keeps a score clean when one voice comes in late.
+```concept Hidden rest | Time and order
+With `_`, time passes and nothing is printed.
+--- example
+melody.1: G5/1
+melody.2: _/2 C5
+--- note
+It keeps a score clean when one voice comes in late.
+```
+
 ```play
 melody.1: G5/2 F | E/1
 melody.2: _/4 C5 D B4 | C5/1

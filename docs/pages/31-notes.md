@@ -11,9 +11,17 @@ melody: C3/4 C4 C5 C6
 ```
 
 ## Write the octave once
-A note without an octave keeps the last one you wrote. Only the first note of a line must say it.
+```concept Carried octave | Writing less
+A note without an octave uses the last one you wrote on that line.
+--- write
+melody: C4/4 D E F
+--- reads
+melody: C4/4 D4 E4 F4
+--- note
+The number stays the same. In `B4 C`, the `C` is `C4`, far below.
+```
 
-This surprises people at the top of an octave: in `B4 C`, the `C` is `C4`, far below. Write `C5` to step up.
+To step up over the top of an octave, write the new number:
 ```play
 melody: B4/2 C5
 ```
@@ -29,8 +37,17 @@ melody: B4/2 C5
 
 The capital `B` is the note and the small `b` is the flat, so `Bb` is always B-flat.
 
-## A common mistake
-Small letters are words in zhiyin, never notes:
+## Notes and words
+```concept Capital or small | Reading the text
+A capital A to G starts a note. A small letter starts a word. Nothing can be both.
+--- example
+let b = [G4 B D5]
+melody: Bb4/2 b
+--- note
+Here `Bb4` is B-flat, and `b` is the chord named on the first line.
+```
+
+So a note in a small letter is a mistake:
 ```wrong
 melody: c4/4 D E F
 ```

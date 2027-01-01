@@ -9,7 +9,14 @@ melody: (C4/4 C5) (B4 G) | (A/8 B C5 D E/2)
 A slur can go over barlines.
 
 ## Short, held and in between
-These signs touch the note, with no space.
+```concept Marks touch the note | Reading the text
+A sign that belongs to one note is written right after it, with no space.
+--- example
+melody: C4/4' C G G!accent
+--- note
+The same goes for `!accent`, `!fermata`, ornaments and fingers.
+```
+
 
 | Write | Called | You hear |
 | --- | --- | --- |

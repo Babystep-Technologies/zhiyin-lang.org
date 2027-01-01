@@ -1,5 +1,11 @@
 # How a performance is shaped
-A printed page leaves a lot out. Good players fill it in from habit. zhiyin has a few of those habits built in, so that even a plain line doesn’t sound like a machine.
+A printed page leaves a lot out. Good players fill it in from habit.
+```concept Performance habits | Score and sound
+Small touches zhiyin adds to the sound, so that even a plain line doesn’t sound like a machine. They never change the score.
+--- note
+Your own marks come first.
+```
+
 ```play
 part pno piano
 

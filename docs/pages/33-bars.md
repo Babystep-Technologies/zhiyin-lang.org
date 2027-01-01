@@ -28,7 +28,11 @@ melody: C4/4 C G G | A A G/2
 ```
 
 ## Start before bar 1
-Many tunes begin with a note or two before the first full bar. That is an upbeat, or pickup. It has a block of its own, and no number:
+```concept Upbeat | Time and order
+A short bar before bar 1, also called a pickup. It has a block of its own, and no number.
+```
+
+Many tunes begin this way:
 ```play
 time 3/4
 

@@ -72,6 +72,17 @@ for (const w of all('.walk')) {
   });
 }
 
+// ---- Concepts: show one group, or all
+const areas = $('.areas');
+if (areas) {
+  const buttons = all('button', areas), parts = all('.area');
+  const show = b => { for (const x of buttons) x.setAttribute('aria-pressed', x === b); for (const p of parts) p.hidden = b !== buttons[0] && $('h2', p).textContent !== b.textContent; };
+  for (const b of buttons) b.addEventListener('click', () => show(b));
+  // a link to a group on this page must find it
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) show(buttons[0]); });
+  areas.hidden = false;
+}
+
 // ---- Copy
 for (const b of all('.copy')) b.addEventListener('click', async () => {
   const code = $('code', b.parentElement);

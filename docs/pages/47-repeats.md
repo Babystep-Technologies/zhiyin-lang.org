@@ -1,5 +1,12 @@
 # Repeats and endings
+```concept Repeated section | Time and order
 Music often says a thing twice. You write it once, between repeat signs, as on paper.
+--- write
+melody: |: C4/4 C G G :|
+--- hear
+melody: C4/4 C G G | C C G G
+```
+
 ```play
 melody: C4/4 C G G | A A G/2 |: F/4 F E E | D D C/2 :|
 ```
@@ -18,7 +25,14 @@ melody: |: C4/4 C G G | A A G/2 :|: F/4 F E E | D D C/2 :|
 ```
 
 ## A different ending
-Often the second time ends in another way. Put the bars of each ending in braces, with its number.
+```concept Endings | Time and order
+A repeated section can end differently each time. Put the bars of each ending in braces, with its number.
+--- write
+melody: |: C4/1 | ending 1 { G/1 :| } ending 2 { C/1 }
+--- hear
+melody: C4/1 | G/1 | C | C/1
+```
+
 ```play
 melody: |: C4/4 C G G | A A G/2 | ending 1 { F/4 F E E :| } ending 2 { D/4 D C/2 }
 ```

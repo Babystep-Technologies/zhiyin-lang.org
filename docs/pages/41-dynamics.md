@@ -17,6 +17,15 @@ melody: p C4/4 C G G | f A A G/2
 
 ## Grow and fade
 `cresc { }` gets louder through the notes in the braces, and `dim { }` gets softer. Each aims for the next dynamic you write.
+
+```concept Braces hold a passage | Reading the text
+A word with braces works on everything inside them: `cresc { }`, `rit { }`, `triplet { }`.
+--- example
+melody: p cresc { C4/4 C G G } | f A/1
+--- note
+Most of zhiyin’s longer marks are written this way.
+```
+
 ```play
 melody: p cresc { C4/4 C G G } | f A A G/2 | dim { F/4 F E E } | p D D C/2
 ```

@@ -1,5 +1,12 @@
 # Parts and blocks
-A `part` line gives a player a short name and an instrument. Then each player gets a line of notes.
+```concept Part | Organizing a piece
+One player, with a short name and an instrument.
+--- example
+part vn violin
+vn: C5/1
+```
+
+Each player gets a line of notes:
 ```play
 part vn violin
 part vc cello
@@ -22,9 +29,27 @@ block 1..2 {
 The name before it is yours to choose: `vn`, `solo` or `left-violin` all work.
 
 ## Blocks
-A block is a few bars of music for everyone, with the players’ lines under each other. In a long piece, everything that happens at one time stays in one place.
+```concept Block | Organizing a piece
+A few bars of music for everyone, with the players’ lines under each other.
+--- example
+part vn violin
+part vc cello
+
+block 1 {
+  vn: C5/4 C G G |
+  vc: C3/2 E     |
+}
+--- note
+In a long piece, everything that happens at one time stays in one place.
+```
 
 `1..2` says which bars these are. You may leave the numbers out. If you write them, zhiyin checks them.
+
+```concept Every line starts fresh | Writing less
+Carried octaves and lengths stop at the end of a line, so the first note of each line says both.
+--- note
+You can change one line, or move it, and no other line changes.
+```
 
 ## Resting
 A player who has nothing to do in a block can be left out. zhiyin rests for them and gives a hint. To rest on purpose, write `R`.
