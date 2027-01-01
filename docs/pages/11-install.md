@@ -18,12 +18,12 @@ That is “Twinkle Twinkle Little Star”. The first time, zhiyin downloads its 
 > **Use single quotes.** Your terminal gives `|` and `!` meanings of its own. Single quotes keep them as music.
 
 ## 3. Change it
-Press the up arrow, change a note, and play it again. Or add a word: `rit` slows the last bar down.
+Press the up arrow, change a note, and play it again. Or add a word: `rit` slows the last two bars down.
 ```sh
-$ zy play 'C4/4 C G G | A A G/2 | F/4 F E E | rit { D D C/2 }'
+$ zy play 'C4/4 C G G | A A G/2 | rit { F/4 F E E | D D C/2 }'
 ```
 ```play
-melody: C4/4 C G G | A A G/2 | F/4 F E E | rit { D D C/2 }
+melody: C4/4 C G G | A A G/2 | rit { F/4 F E E | D D C/2 }
 ```
 
 ## If something goes wrong

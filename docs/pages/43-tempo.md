@@ -2,18 +2,18 @@
 Music breathes. These words bend the time.
 
 ## Slow down
-`rit { }` slows down through the notes in the braces, and the music stays at the slower speed.
+`rit { }` slows down through the notes in the braces, and the music stays at the slower speed. It starts gently and slows most at the end, so give it a few notes to work on: here, two bars.
 ```play
-melody: C4/4 C G G | A A G/2 | F/4 F E E | rit { D D C/2 }
+melody: C4/4 C G G | A A G/2 | rit { F/4 F E E | D D C/2 }
 ```
 
 ## A little, or a lot
 Put the words to print in quotes. With *poco* the music slows half as much, and with *molto* half as much again.
 ```play
-melody: C4/4 C G G | A A G/2 | F/4 F E E | rit "poco rit." { D D C/2 }
+melody: C4/4 C G G | A A G/2 | rit "poco rit." { F/4 F E E | D D C/2 }
 ```
 ```play
-melody: C4/4 C G G | A A G/2 | F/4 F E E | rit "molto rit." { D D C/2 }
+melody: C4/4 C G G | A A G/2 | rit "molto rit." { F/4 F E E | D D C/2 }
 ```
 The same words work with `accel`.
 
@@ -26,7 +26,7 @@ melody: accel { C4/8 D E F G A B C5 } | D/4 E C/2
 ## Back to the first speed
 `a-tempo` returns to it.
 ```play
-melody: C4/4 C G G | rit { A A G/2 } | a-tempo F/4 F E E | D D C/2
+melody: rit { C4/4 C G G | A A G/2 } | a-tempo F/4 F E E | D D C/2
 ```
 
 ## A new speed
