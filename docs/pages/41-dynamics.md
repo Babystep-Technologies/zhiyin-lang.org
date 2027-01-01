@@ -34,5 +34,11 @@ melody: p cresc { C4/4 C G G } ff | p A A G/2
 melody: p C4/4 C G!accent G | A A G/2!sfz
 ```
 
+## A word for the player
+Words such as *dolce*, “sweetly”, go in quotes before a note. They print in italics and don’t change the sound.
+```play
+melody: p "dolce" C4/4 C G G | A A G/2
+```
+
 > **How it works.** In the Core IR a dynamic is an event with its own time. The score prints it as a sign. The sound turns it into loudness.
 @lesson 12 Loud and soft

@@ -5,6 +5,7 @@ The [playground](https://playground.zhiyin-lang.org/) is zhiyin in your browser.
 - **Write on one side, read on the other.** The score redraws as you type.
 - **Play** the whole piece. Click a note or drag over a few bars to play only those.
 - **Spotlight** marks each note as it sounds, in the text and in the score.
+- **The player** follows the order you hear. At a repeat the line goes back with the music, and it says “2nd time”.
 - **Highlight** links the two sides: select words to find their notes, or click a note to find its word.
 - **The arrows** step through complete pieces by Bach, Mozart, Beethoven, Chopin and Joplin.
 - **All syntax** lists every feature with an example you can try.

@@ -7,6 +7,16 @@ Music breathes. These words bend the time.
 melody: C4/4 C G G | A A G/2 | F/4 F E E | rit { D D C/2 }
 ```
 
+## A little, or a lot
+Put the words to print in quotes. With *poco* the music slows half as much, and with *molto* half as much again.
+```play
+melody: C4/4 C G G | A A G/2 | F/4 F E E | rit "poco rit." { D D C/2 }
+```
+```play
+melody: C4/4 C G G | A A G/2 | F/4 F E E | rit "molto rit." { D D C/2 }
+```
+The same words work with `accel`.
+
 ## Speed up
 `accel { }` gets faster.
 ```play
@@ -24,6 +34,13 @@ A `tempo` inside the music starts a new speed at that note.
 ```play
 melody: C4/4 C G G | tempo 80 A A G/2
 ```
+
+Or use the words musicians write. *Più mosso* is a fifth faster than before, *Meno mosso* a fifth slower, and *Tempo I* is the first speed again.
+```play
+tempo 100
+melody: C4/4 C G G | tempo "Più mosso" A A G/2 | tempo "Tempo I" F/4 F E E | D D C/2
+```
+If a fifth isn’t what you want, give the number: `tempo 4=112 "Più mosso"`.
 
 ## Hold a note
 `!fermata` holds a note for about twice as long, and every player waits.

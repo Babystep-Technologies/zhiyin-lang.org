@@ -21,6 +21,17 @@ These signs touch the note, with no space.
 melody: C4/4' C' G' G' | A- A- G/2- | F/4-' F-' E-' E-' | D D C/2
 ```
 
+## Stronger and shorter
+Two marks go further. Write them as words that touch the note.
+```play
+melody: C4/4!marcato C G!marcato G | A!staccatissimo A!staccatissimo G/2
+```
+
+| Write | Called | You hear |
+| --- | --- | --- |
+| `!marcato` | marcato, the wedge | louder than `!accent`, and three quarters of its length |
+| `!staccatissimo` | staccatissimo, the small stroke | a quarter of its length |
+
 ## Slur or tie?
 They look alike on paper and mean different things.
 

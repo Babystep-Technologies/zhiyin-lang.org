@@ -32,6 +32,13 @@ The result is a **MIDI** file. `zy play` and the playground turn it into audio w
 ## They agree
 Both come from the same events, so a note in the score is always a note in the sound, at the same time and pitch. zhiyin’s own tests check this on every example they have.
 
+## Printed once, played twice
+Here the two differ on purpose. A [repeated section](repeats.html) is printed once, between its signs, and the sound plays it as often as they say.
+```play
+melody: C4/4 C G G | A A G/2 |: F/4 F E E | D D C/2 :|
+```
+One step in zhiyin works out the order of the bars, and everything that makes sound uses it. The result is the same as if you had written every bar out.
+
 ## The written sound
 Sometimes you want no interpretation, for example to edit the notes in another program:
 ```sh

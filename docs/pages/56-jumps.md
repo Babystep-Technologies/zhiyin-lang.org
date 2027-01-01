@@ -3,20 +3,20 @@ Some pieces go back to an earlier place and end there. The words for it are Ital
 
 ## Back to the beginning
 “Twinkle Twinkle” starts with a tune, has a middle, and ends with the first tune again. So you can write the whole song in six bars:
-```soon F111
+```play
 melody: C4/4 C G G | A A G/2 | F/4 F E E | D D C/2 fine |: G/4 G F F | E E D/2 dc-al-fine :|
 ```
 *D.C.* is *da capo*, “from the head”. `dc-al-fine` goes back to the first bar, and the music stops at `fine`. The middle has its repeat first.
 
 ## Back to a sign
 *D.S.* is *dal segno*, “from the sign”. Put `segno` before the bar to go back to.
-```soon F111
+```play
 melody: C4/4 C G G | segno A A G/2 | F/4 F E E | D D C/2 fine | G/4 G F F | E E D/2 ds-al-fine
 ```
 
 ## Jump to a coda
 A coda is an ending of its own. After the jump back, the music leaves at `to-coda` and goes on at `coda`.
-```soon F111
+```play
 melody: C4/4 C G G | A A G/2 to-coda | F/4 F E E | D D C/2 dc-al-coda | coda C5/4 G4 E G | C/1
 ```
 

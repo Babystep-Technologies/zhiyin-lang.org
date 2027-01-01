@@ -23,7 +23,7 @@
 </div></header>
 <div class="in docs">
 <aside><label class="find"><span>Search the docs</span><input type="search" id="find" placeholder="Search the docs" autocomplete="off" spellcheck="false"></label><div id="found" role="status" hidden></div>
-<details id="menu"><summary>All pages</summary><nav aria-label="Docs"><h2>Get started</h2><ul><li><a href="install.html">Install and first sound</a></li><li><a href="first-file.html">Your first file</a></li><li><a href="playground.html">The playground</a></li></ul><h2>How zhiyin works</h2><ul><li><a href="/docs/">The big picture</a></li><li><a href="core-ir.html">The Core IR</a></li><li><a href="outputs.html">The two outputs</a></li></ul><h2>Essentials <small>easy</small></h2><ul><li><a href="notes.html">Notes and octaves</a></li><li><a href="lengths.html">Lengths and rests</a></li><li><a href="bars.html">Bars and time</a></li><li><a href="keys.html">Keys and accidentals</a></li><li><a href="ties.html">Ties</a></li><li><a href="parts.html">Parts and blocks</a></li></ul><h2>Expression <small>medium</small></h2><ul><li><a href="dynamics.html">Dynamics</a></li><li><a href="slurs.html">Slurs and touch</a></li><li><a href="tempo.html">rit., accel. and fermata</a></li><li><a href="ornaments.html">Trills and ornaments</a></li><li><a href="chords.html">Chords</a></li><li><a href="two-hands.html">Two hands</a></li></ul><h2>Advanced</h2><ul><li><a href="voices.html">Two voices</a></li><li><a href="triplets.html">Triplets and runs</a></li><li><a href="pedal.html">Pedal</a></li><li><a href="free-time.html">Free time</a></li><li><a href="performance.html">How a performance is shaped</a></li></ul><h2>Reference</h2><ul><li><a href="zy.html">The zy command</a></li><li><a href="errors.html" aria-current=page>Every error, explained</a></li><li><a href="grammar.html">Grammar</a></li></ul></nav></details></aside>
+<details id="menu"><summary>All pages</summary><nav aria-label="Docs"><h2>Get started</h2><ul><li><a href="install.html">Install and first sound</a></li><li><a href="first-file.html">Your first file</a></li><li><a href="playground.html">The playground</a></li></ul><h2>How zhiyin works</h2><ul><li><a href="/docs/">The big picture</a></li><li><a href="core-ir.html">The Core IR</a></li><li><a href="outputs.html">The two outputs</a></li></ul><h2>Essentials <small>easy</small></h2><ul><li><a href="notes.html">Notes and octaves</a></li><li><a href="lengths.html">Lengths and rests</a></li><li><a href="bars.html">Bars and time</a></li><li><a href="keys.html">Keys and accidentals</a></li><li><a href="ties.html">Ties</a></li><li><a href="parts.html">Parts and blocks</a></li></ul><h2>Expression <small>medium</small></h2><ul><li><a href="dynamics.html">Dynamics</a></li><li><a href="slurs.html">Slurs and touch</a></li><li><a href="tempo.html">rit., accel. and fermata</a></li><li><a href="ornaments.html">Trills and ornaments</a></li><li><a href="chords.html">Chords</a></li><li><a href="two-hands.html">Two hands</a></li><li><a href="repeats.html">Repeats and endings</a></li></ul><h2>Advanced</h2><ul><li><a href="voices.html">Two voices</a></li><li><a href="triplets.html">Triplets and runs</a></li><li><a href="pedal.html">Pedal</a></li><li><a href="free-time.html">Free time</a></li><li><a href="performance.html">How a performance is shaped</a></li><li><a href="jumps.html">D.C., D.S. and coda</a></li></ul><h2>Reference</h2><ul><li><a href="zy.html">The zy command</a></li><li><a href="errors.html" aria-current=page>Every error, explained</a></li><li><a href="grammar.html">Grammar</a></li></ul></nav></details></aside>
 <main><article class="doc"><p class="crumb">Reference</p><h1>Every error, explained</h1>
 <p>Every message has a code. Find yours here, with a small text that causes it and what zhiyin says.</p>
 <p>An <b>error</b> stops the compiler until you correct it. A <b>hint</b> doesn’t: the piece still plays, and the hint tells you something zhiyin did that you may not expect.</p>
@@ -49,7 +49,7 @@ help: lengths are 1, 2, 4, 8, 16, 32 or 64; three in the time of two is `triplet
 <pre class="plain" tabindex="0">E0104: Error 1:9 `C4x/4` is not a note
 help: a note is a letter, then an accidental, an octave and a length, such as Bb4/8</pre>
 <h3 id="e0105">E0105</h3>
-<p>A character or a word that means nothing in zhiyin.</p>
+<p>A character or a word that means nothing in zhiyin, or words in curly quotes: a text stands in straight ones, <code>"dolce"</code>.</p>
 <pre class="plain" tabindex="0">melody: C4/1 %</pre>
 <pre class="plain" tabindex="0">E0105: Error 1:14 `%` is not a note, a name or a number
 help: remove it, or check it for a typo</pre>
@@ -288,6 +288,11 @@ help: such as `F5/2!tr trill-end { E5 F }`</pre>
 <pre class="plain" tabindex="0">melody: C5/2!prall[Eb] D/2</pre>
 <pre class="plain" tabindex="0">E0229: Error 1:20 the note above C5 is a D, not `Eb`
 help: such as `!prall[D]`</pre>
+<h3 id="e0230">E0230</h3>
+<p>Words for the player, such as <em>dolce</em>, are written wrongly, or are in a place where they cannot be.</p>
+<pre class="plain" tabindex="0">melody: C5/2 dolce D/2</pre>
+<pre class="plain" tabindex="0">E0230: Error 1:14 words for the player go in quotes
+help: such as `"dolce" C5/1`</pre>
 <h2 id="names-and-structure">Names and structure</h2>
 <h3 id="e0301">E0301</h3>
 <p>The first note or rest of a staff line has nothing to carry on from, so it needs its octave and its length.</p>
@@ -295,7 +300,7 @@ help: such as `!prall[D]`</pre>
 <pre class="plain" tabindex="0">E0301: Error 1:9 the first note of a staff line needs a length
 help: write the length after the octave, such as `C4/4`</pre>
 <h3 id="e0303">E0303</h3>
-<p>The bars do not match: the lines have different numbers of bars, or the bar numbers of the block are wrong.</p>
+<p>The bars do not match: the lines have different numbers of bars, or the bar numbers of the block are wrong. Or one line has a repeat sign inside a bar and another has that bar in one piece.</p>
 <pre class="plain" tabindex="0">block 1..3 {
   melody: C4/1
 }</pre>
@@ -488,7 +493,7 @@ gt: clef bass C3/1</pre>
 help: leave it out</pre>
 <h2 id="bars">Bars</h2>
 <h3 id="e0401">E0401</h3>
-<p>A bar is too short.</p>
+<p>A bar is too short. Where the first bar and the last are, and fill one bar together, the first is most likely an upbeat, and the help shows how to write one.</p>
 <pre class="plain" tabindex="0">melody: C4/4 D E</pre>
 <pre class="plain" tabindex="0">E0401: Error 1:9 bar 1 of melody lasts 3/4; 4/4 needs 1/4 more
 help: add a quarter note of silence, such as `r/4`</pre>
@@ -498,7 +503,7 @@ help: add a quarter note of silence, such as `r/4`</pre>
 <pre class="plain" tabindex="0">E0402: Error 1:15 bar 1 of melody lasts 5/4; 4/4 is 1/4 shorter
 help: shorten the bar by a quarter note, or end it earlier with `|`</pre>
 <h3 id="e0403">E0403</h3>
-<p>A bar has nothing in it.</p>
+<p>A bar has nothing in it. Two <code>:|</code> in a row have such a bar between them.</p>
 <pre class="plain" tabindex="0">melody: C4/1 | | D4/1</pre>
 <pre class="plain" tabindex="0">E0403: Error 1:16 bar 2 of melody is empty
 help: write `R` for a bar of silence</pre>
@@ -526,6 +531,57 @@ help: write a rest the score draws, such as `r/4`, in one of them</pre>
 }</pre>
 <pre class="plain" tabindex="0">E0407: Error 3:17 `melody.2` ends before free bar 1 does, so this tie does not reach the barline
 help: leave the `~` out: the note sounds until the barline anyway; or write it longer</pre>
+<h3 id="e0408">E0408</h3>
+<p>A repeat sign has no partner: a <code>|:</code> with no <code>:|</code> after it or with another <code>|:</code> before that, a second <code>:|</code> with no <code>|:</code> since the first, or a sign with no bar beside it. The first <code>:|</code> needs none: it goes back to the beginning.</p>
+<pre class="plain" tabindex="0">melody: |: C5/1 | D</pre>
+<pre class="plain" tabindex="0">E0408: Error 1:9 this repeated section is never closed
+help: write `:|` after its last bar</pre>
+<h3 id="e0409">E0409</h3>
+<p>Two lines of a block write repeat signs or endings at different places. One line may write them for all.</p>
+<pre class="plain" tabindex="0">part pno piano
+pno.rh: C5/1 | D :| E
+pno.lh: C3/1 :| D | E</pre>
+<pre class="plain" tabindex="0">E0409: Error 3:14 pno.lh has `:|` after bar 1, but pno.rh does not
+help: write the repeat signs on one line, or at the same places on both</pre>
+<h3 id="e0410">E0410</h3>
+<p>A hairpin, a slur, <code>rit</code>, <code>accel</code>, <code>small</code>, <code>8va</code> or <code>8vb</code> goes over a repeat sign or the place of a jump (<code>segno</code>, <code>coda</code>, <code>fine</code>, <code>to-coda</code>, <code>dc</code>, <code>ds</code> and the others), or into or out of an ending; or the pedal is still down where the endings start, or at the <code>to-coda</code>.</p>
+<pre class="plain" tabindex="0">melody: |: C5/2 cresc { D :| E } F</pre>
+<pre class="plain" tabindex="0">E0410: Error 1:17 this `cresc` goes over the repeat sign after bar 1
+help: end it before the sign, and start another behind it</pre>
+<h3 id="e0411">E0411</h3>
+<p>An ending is not written as <code>ending 1 { … :| } ending 2 { … }</code>. It has a number, braces, and whole bars; the endings follow each other from 1, there are two or more, and each but the last closes with <code>:|</code>. The section has a bar before the first one, and no other repeat sign stands inside an ending.</p>
+<pre class="plain" tabindex="0">melody: |: C5/1 | ending 1 { D/1 } ending 2 { E/1 }</pre>
+<pre class="plain" tabindex="0">E0411: Error 1:19 `ending 1` does not go back
+help: every ending but the last closes with `:|`, before its `}`</pre>
+<h3 id="e0412">E0412</h3>
+<p>An upbeat is not written as <code>block upbeat { … }</code>, the first block of the piece, with one bar that is shorter than the time signature. It has no number, and the bar behind it is bar 1.</p>
+<pre class="plain" tabindex="0">time 3/4
+
+block pickup {
+  melody: G4/4
+}
+block 1 {
+  melody: C5/2.
+}</pre>
+<pre class="plain" tabindex="0">E0412: Error 3:7 a pickup is called `upbeat` here
+help: write `block upbeat {`; the bar behind it is bar 1</pre>
+<h3 id="e0413">E0413</h3>
+<p>Two bars that meet at a repeat sign do not fill the time signature together. A bar beside a repeat sign may be short, but only by as much as what is heard right behind it: an upbeat, or the other part of the bar.</p>
+<pre class="plain" tabindex="0">time 3/4
+
+block upbeat {
+  melody: G4/4
+}
+block 1..2 {
+  melody: C5/2. | E/2. :|
+}</pre>
+<pre class="plain" tabindex="0">E0413: Error 7:24 on the repeat, bar 2 and the upbeat make one bar, and it is a quarter note too long
+help: shorten bar 2 by a quarter note</pre>
+<h3 id="e0414">E0414</h3>
+<p>A word that says where the music goes, such as <code>segno</code>, <code>fine</code> or <code>dc-al-fine</code>, is misspelled, stands at the wrong place, or does not fit the others. <code>segno</code> and <code>coda</code> go before the first note of a bar, the others before its barline. A piece goes back once, and what it needs for that is there: a <code>fine</code> for <em>al Fine</em>, a <code>to-coda</code> and a <code>coda</code> for <em>al Coda</em>, a <code>segno</code> for <em>D.S.</em></p>
+<pre class="plain" tabindex="0">melody: C5/1 | D | E dc-al-fine</pre>
+<pre class="plain" tabindex="0">E0414: Error 1:22 there is no `fine` for this `dc-al-fine`
+help: write `fine` at the end of the bar where the piece ends</pre>
 <h2 id="pitches">Pitches</h2>
 <h3 id="e0501">E0501</h3>
 <p>A note, or one that an ornament plays, is higher than the highest one MIDI has.</p>
@@ -539,7 +595,7 @@ melody: C4/1</pre>
 <pre class="plain" tabindex="0">E0502: Error 1:5 G# major would need 8 sharps; a key signature has at most 7
 help: Ab major sounds the same and needs 4 flats</pre>
 <h3 id="e0503">E0503</h3>
-<p>A tie joins two notes that are not the same.</p>
+<p>A tie joins two notes that are not the same. One before a <code>:|</code> also goes into the bar the music goes back to.</p>
 <pre class="plain" tabindex="0">melody: C4/2~ D/2</pre>
 <pre class="plain" tabindex="0">E0503: Error 1:15 `D4` is not the same pitch as the `C4` it is tied to
 help: tie notes of one pitch, or remove the `~` to play two notes</pre>
@@ -591,7 +647,7 @@ help: write the tie yourself, such as `D/2~ D/8~ | D/4.`</pre>
 <p>The compiler contradicts itself: the message starts with <code>internal error:</code>. No text should cause it, so there is no example. Please report it with the text that did.</p>
 <h3 id="e0001">E0001</h3>
 <p>A Core IR document, given to the compiler in place of a text, is not a valid one. Only zhiyin's own tests do that.</p>
-</article><nav class="onward" aria-label="Pages"><a rel="prev" href="zy.html"><small>Previous</small>The zy command</a><a rel="next" href="grammar.html"><small>Next</small>Grammar</a></nav><p class="ver">Written for zhiyin 0.12.1. Every example here was compiled by it.</p></main>
+</article><nav class="onward" aria-label="Pages"><a rel="prev" href="zy.html"><small>Previous</small>The zy command</a><a rel="next" href="grammar.html"><small>Next</small>Grammar</a></nav><p class="ver">Written for zhiyin 0.13.0. Every example here was compiled by it.</p></main>
 <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#letters-and-words">Letters and words</a></li><li><a href="#how-things-are-written">How things are written</a></li><li><a href="#names-and-structure">Names and structure</a></li><li><a href="#bars">Bars</a></li><li><a href="#pitches">Pitches</a></li><li><a href="#hints">Hints</a></li><li><a href="#not-from-a-text">Not from a text</a></li></ul></nav>
 </div>
 <footer><div class="in"><span>zhiyin-lang.org</span><a href="/docs/">Docs</a><a href="/#learn">Learn</a><a href="https://playground.zhiyin-lang.org/">Playground</a><a href="/thesis.html">Thesis</a><a href="/licenses.html">Credits</a><a class="star" href="https://github.com/Babystep-Technologies/zhiyin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg>Star on GitHub</a></div></footer>

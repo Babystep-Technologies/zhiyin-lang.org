@@ -15,7 +15,7 @@ key C major {
   }
 }
 ```
-First the lines that set things up, then the music, in blocks or in plain lines.
+First the lines that set things up, then the music, in blocks or in plain lines. `block upbeat { }` holds the notes [before bar 1](bars.html).
 
 ## A note, in order
 | Piece | Example | Must you write it? |
@@ -62,7 +62,13 @@ All of it together, with no spaces: `F#4/8.!accent^3~`
 | `ped` `*` | pedal down, up | [Pedal](pedal.html) |
 | `small { }` `8va { }` `8vb { }` | how it is printed | [Free time](free-time.html), [triplets](triplets.html) |
 | `clef bass` | a new clef | |
+| `!marcato` `!staccatissimo` | stronger, shorter | [Slurs and touch](slurs.html) |
+| `"dolce"` | a word for the player | [Dynamics](dynamics.html) |
 | `|` | barline | [Bars](bars.html) |
+| `|:` `:|` `:|:` | repeat signs | [Repeats](repeats.html) |
+| `ending 1 { }` | a first, second or later ending | [Repeats](repeats.html) |
+| `segno` `coda` `fine` `to-coda` | places to jump to, stop at or leave from | [Jumps](jumps.html) |
+| `dc` `ds` `dc-al-fine` `ds-al-coda` | jumps | [Jumps](jumps.html) |
 
 ## Two rules worth knowing
 1. **Capital A to G starts a note. A small letter starts a word.** Nothing can be both.

@@ -29,5 +29,11 @@ melody: C4/4 C G G | A A appoggiatura { A4 } G/2
 melody: C5/2 D!tr trill-end { C5 D } | C5/1
 ```
 
+## A long trill
+Tie a trilled note to the next, and the score draws a wavy line to the end of the tie. You don’t write the line.
+```play
+melody: C5/1!tr~ | C/2 G4
+```
+
 ## Two traditions
 In Bach’s time a trill started on the upper note. Later it started on the main one. zhiyin plays the older way unless you write `ornaments modern` at the top.
